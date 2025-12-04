@@ -59,3 +59,6 @@ obtained the best alpha of value 0.00716. The final pruned tree is represented i
 *Figure 3: pruned tree*
 ![prun_tree](IMAGES/tree_pruning.png)
 
+On this tree the first split is based on customer loyalty which makes a lot of sense as it is very determinant variable.
+This tree is much more interpretable and it clearly avoids overfitting.
+
