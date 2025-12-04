@@ -62,3 +62,11 @@ obtained the best alpha of value 0.00716. The final pruned tree is represented i
 On this tree the first split is based on customer loyalty which makes a lot of sense as it is very determinant variable.
 This tree is much more interpretable and it clearly avoids overfitting.
 
+## Comparing performance:
+```text
+Training error (unpruned):  0.006
+Training error (pruned):  0.157
+Test error (unpruned):  0.252
+Test error (pruned):  0.189
+```
+We can observe clearly better results for the pruned tree.
