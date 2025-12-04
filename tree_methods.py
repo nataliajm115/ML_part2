@@ -78,8 +78,16 @@ accuracy = accuracy_score(y_test, pred)
 print("Test accuracy:", accuracy)
 print("Test error rate:", 1 - accuracy)
 
-plt.figure(figsize=(14, 10))
-plot_tree(tree_clf, filled=True, feature_names=X.columns)
+plt.figure(figsize=(60, 30))
+plot_tree(
+    tree_clf,
+    filled=True,
+    feature_names=X.columns,
+    class_names=["MM", "CH"],   # ← change to your labels
+    rounded=True,
+    fontsize=8
+)
+plt.title("Decision Tree (Full)")
 save_fig("tree.png")
 
 n_leaves = tree_clf.get_n_leaves()
