@@ -44,7 +44,18 @@ there were 68 incorrect classification out of 270 total observations. These inco
 imbalanced so that the model is better at predicting CH rather than MM, there is a bias towards the CH class.
 
 ## Pruning
-*Figure 2: pruning curve*
+In this section I use cost-complexity pruning to determine the optimal size for the tree. I first compute the pruning 
+path and then apply cross-validation on training set to select the alpha that gives the best performance.
 
+*Figure 2: pruning curve*
 ![pruning](IMAGES/pruning_plot.png)
+
+Figure 2 shows how total impurity increases as alpha increases meaning the tree becomes heavily penalised for having 
+many leaves. Thus, it needs a small alpha to be pruned aggressively.
+
+To determine the optimal tree I performed a 10.fold cross-validation over all alphas from pruning path. Using this I 
+obtained the best alpha of value 0.00716. The final pruned tree is represented in Figure 3:
+
+*Figure 3: pruned tree*
+![prun_tree](IMAGES/tree_pruning.png)
 

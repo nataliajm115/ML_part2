@@ -133,3 +133,14 @@ final_clf_tree = DecisionTreeClassifier(
 )
 final_clf_tree.fit(X_train, y_train)
 
+plt.figure(figsize=(28, 12))
+plot_tree(
+    final_clf_tree,
+    filled=True,
+    feature_names=X.columns,
+    class_names=["MM", "CH"],
+    rounded=True,
+    fontsize=8
+)
+plt.title("Decision Tree (Pruned)")
+save_fig("tree_pruning.png")
