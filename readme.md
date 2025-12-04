@@ -69,4 +69,6 @@ Training error (pruned):  0.157
 Test error (unpruned):  0.252
 Test error (pruned):  0.189
 ```
-We can observe clearly better results for the pruned tree.
+We can observe clearly better results for the pruned tree. For the unpruned tree the training error is significantly 
+lower, which once again shows overfiting. But this higher training error for the pruned tree is paid off by better test 
+error performance with an accuracy of 25.2% rather than the 18.9% accuracy of the unpruned tree. 
