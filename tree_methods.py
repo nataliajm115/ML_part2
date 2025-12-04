@@ -111,7 +111,7 @@ plt.plot(ccp_alphas[:-1], impurities[:-1], marker="o")
 plt.xlabel("ccp_alpha")
 plt.ylabel("Total Impurity")
 plt.title("Classification: Cost-Complexity Pruning Path")
-save_fig("pruning_plot.png")
+save_fig("pruning.png")
 
 #select best alpha
 param_grid = {"ccp_alpha": ccp_alphas}

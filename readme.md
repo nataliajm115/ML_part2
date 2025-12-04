@@ -43,3 +43,8 @@ The confusion matrix shows that 136 classification were correctly classified as 
 there were 68 incorrect classification out of 270 total observations. These incorrect classifications are slightly 
 imbalanced so that the model is better at predicting CH rather than MM, there is a bias towards the CH class.
 
+## Pruning
+*Figure 2: pruning curve*
+
+![pruning](IMAGES/pruning_plot.png)
+
