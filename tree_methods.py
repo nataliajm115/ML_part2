@@ -1,6 +1,5 @@
 import os
 import polars as pl
-import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
@@ -9,13 +8,10 @@ from pathlib import Path
 from dotenv import load_dotenv
 from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.tree import (
-    DecisionTreeRegressor,
     DecisionTreeClassifier,
     plot_tree,
-    export_text
 )
 from sklearn.metrics import (
-    mean_squared_error,
     accuracy_score,
     confusion_matrix
 )
