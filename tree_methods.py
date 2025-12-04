@@ -62,7 +62,7 @@ X_train, X_test, y_train, y_test = train_test_split(
     X, y,
     train_size=800,
     random_state=123,
-    stratify=y    # This keeps the CH/MM proportions similar
+    stratify=y    # This keeps the proportions similar
 )
 
 # fit classification tree
