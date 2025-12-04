@@ -144,3 +144,22 @@ plot_tree(
 )
 plt.title("Decision Tree (Pruned)")
 save_fig("tree_pruning.png")
+
+# comparisons
+train_acc_unpruned = accuracy_score(y_train, tree_clf.predict(X_train))
+train_acc_pruned   = accuracy_score(y_train, final_clf_tree.predict(X_train))
+
+train_error_unpruned = 1 - train_acc_unpruned
+train_error_pruned   = 1 - train_acc_pruned
+
+print("Training error (unpruned):", train_error_unpruned)
+print("Training error (pruned):  ", train_error_pruned)
+
+test_acc_unpruned = accuracy_score(y_test, tree_clf.predict(X_test))
+test_acc_pruned   = accuracy_score(y_test, final_clf_tree.predict(X_test))
+
+test_error_unpruned = 1 - test_acc_unpruned
+test_error_pruned   = 1 - test_acc_pruned
+
+print("Test error (unpruned):", test_error_unpruned)
+print("Test error (pruned):  ", test_error_pruned)
