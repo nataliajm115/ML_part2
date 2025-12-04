@@ -80,3 +80,6 @@ print("Test error rate:", 1 - accuracy)
 plt.figure(figsize=(14, 10))
 plot_tree(tree_clf, filled=True, feature_names=X.columns)
 save_fig("tree.png")
+
+n_leaves = tree_clf.get_n_leaves()
+print("Number of terminal nodes:", n_leaves)
