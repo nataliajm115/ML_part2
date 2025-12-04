@@ -32,3 +32,14 @@ Among the first branches we have the following terminal node:
 ```
 One observation corresponds to the node if LoyalCH is lower or equal than 0.05, then predict Purchase = MM, this means 
 that customers with low loyalty to CH company will most likely purchase MM juice.  
+
+## Confusion matrix
+```text 
+Confusion matrix:
+ [[136  29]
+ [ 39  66]]
+ ```
+The confusion matrix shows that 136 classification were correctly classified as CH and 66 correctly as MM. However, 
+there were 68 incorrect classification out of 270 total observations. These incorrect classifications are slightly 
+imbalanced so that the model is better at predicting CH rather than MM, there is a bias towards the CH class.
+

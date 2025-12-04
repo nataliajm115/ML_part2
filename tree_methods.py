@@ -76,8 +76,8 @@ pred = tree_clf.predict(X_test)
 
 accuracy = accuracy_score(y_test, pred)
 print("Test accuracy:", accuracy)
-print("Test error rate:", 1 - accuracy)
 
+# plot
 plt.figure(figsize=(60, 30))
 plot_tree(
     tree_clf,
@@ -90,9 +90,13 @@ plot_tree(
 plt.title("Decision Tree (Full)")
 save_fig("tree.png")
 
+# terminal nodes
 n_leaves = tree_clf.get_n_leaves()
 print("Number of terminal nodes:", n_leaves)
 
-tree_text = export_text(tree_clf, feature_names=list(X.columns))
-print(tree_text)
+# text summary
+#tree_text = export_text(tree_clf, feature_names=list(X.columns))
+#print(tree_text)
 
+# confusion matrix
+print("Confusion matrix:\n", confusion_matrix(y_test, pred))
