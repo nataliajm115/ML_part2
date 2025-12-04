@@ -13,4 +13,11 @@ variables.
 As the exercise advised, the training set is composed of 800 randomly chosen observations.
 
 ## Creating the first tree:
+*Figure 1: classification tree*
+![tree](IMAGES/tree.png)
+This is the first unpruned tree I created using the *DecisionTreeClassifier* on the train test and then making 
+predictions. It has an accuracy of about 74.8%, however we can clearly see in the picture that the tree is overfitting. 
+to the training data as it grows deep and is hard to interpret. The node colors show that most leaves are nearly pure, 
+meaning the tree is memorizing training patters rather than learning general rules. This motivates pruning to obtain a 
+smaller, more interpretable tree.
 
