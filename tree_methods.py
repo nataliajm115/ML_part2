@@ -1,6 +1,7 @@
 import os
 import polars as pl
 import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
 
 from os import getenv
@@ -55,8 +56,9 @@ print(df_pl.null_count())
 
 df = df_pl.to_pandas()
 
-X = df.drop(columns=["Purchase"])
 y = df["Purchase"]
+X = df.drop(columns=["Purchase"])
+X = pd.get_dummies(X, drop_first=True)
 
 X_train, X_test, y_train, y_test = train_test_split(
     X, y,
@@ -68,3 +70,13 @@ X_train, X_test, y_train, y_test = train_test_split(
 # fit classification tree
 tree_clf = DecisionTreeClassifier(random_state=123)
 tree_clf.fit(X_train, y_train)
+
+pred = tree_clf.predict(X_test)
+
+accuracy = accuracy_score(y_test, pred)
+print("Test accuracy:", accuracy)
+print("Test error rate:", 1 - accuracy)
+
+plt.figure(figsize=(14, 10))
+plot_tree(tree_clf, filled=True, feature_names=X.columns)
+save_fig("tree.png")
