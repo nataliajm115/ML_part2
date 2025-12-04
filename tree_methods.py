@@ -11,7 +11,8 @@ from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.tree import (
     DecisionTreeRegressor,
     DecisionTreeClassifier,
-    plot_tree
+    plot_tree,
+    export_text
 )
 from sklearn.metrics import (
     mean_squared_error,
@@ -83,3 +84,7 @@ save_fig("tree.png")
 
 n_leaves = tree_clf.get_n_leaves()
 print("Number of terminal nodes:", n_leaves)
+
+tree_text = export_text(tree_clf, feature_names=list(X.columns))
+print(tree_text)
+
