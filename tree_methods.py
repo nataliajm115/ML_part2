@@ -1,10 +1,38 @@
+import os
 import polars as pl
 import numpy as np
+import matplotlib.pyplot as plt
 
 from os import getenv
 from pathlib import Path
 from dotenv import load_dotenv
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import train_test_split, GridSearchCV
+from sklearn.tree import (
+    DecisionTreeRegressor,
+    DecisionTreeClassifier,
+    plot_tree
+)
+from sklearn.metrics import (
+    mean_squared_error,
+    accuracy_score,
+    confusion_matrix
+)
+
+ #=== Helper to auto-save figures ===
+def save_fig(fig_name, folder="IMAGES", dpi=300):
+    """
+    Save the current matplotlib/seaborn figure into IMAGES/ folder.
+
+    Parameters:
+    - fig_name: str, filename like "plot1.png"
+    - folder: str, default "IMAGES"
+    - dpi: int, resolution (default 300)
+    """
+    os.makedirs(folder, exist_ok=True)  # ensure folder exists
+    path = os.path.join(folder, fig_name)
+    plt.savefig(path, dpi=dpi, bbox_inches="tight")
+    plt.close()
+    print(f"[INFO] Figure saved to {path}")
 
 load_dotenv(".envrc")
 
@@ -36,3 +64,7 @@ X_train, X_test, y_train, y_test = train_test_split(
     random_state=123,
     stratify=y    # This keeps the CH/MM proportions similar
 )
+
+# fit classification tree
+tree_clf = DecisionTreeClassifier(random_state=123)
+tree_clf.fit(X_train, y_train)
