@@ -100,3 +100,36 @@ print("Number of terminal nodes:", n_leaves)
 
 # confusion matrix
 print("Confusion matrix:\n", confusion_matrix(y_test, pred))
+
+# pruning path
+path = tree_clf.cost_complexity_pruning_path(X_train, y_train)
+ccp_alphas = path.ccp_alphas
+impurities = path.impurities
+
+# pruning curve
+plt.plot(ccp_alphas[:-1], impurities[:-1], marker="o")
+plt.xlabel("ccp_alpha")
+plt.ylabel("Total Impurity")
+plt.title("Classification: Cost-Complexity Pruning Path")
+save_fig("pruning_plot.png")
+
+#select best alpha
+param_grid = {"ccp_alpha": ccp_alphas}
+
+grid = GridSearchCV(
+    DecisionTreeClassifier(random_state=123),
+    param_grid,
+    cv=10
+)
+grid.fit(X_train, y_train)
+
+best_alpha = grid.best_params_["ccp_alpha"]
+print("Best α (classification):", best_alpha)
+
+# fit best alpha
+final_clf_tree = DecisionTreeClassifier(
+    random_state=123,
+    ccp_alpha=best_alpha
+)
+final_clf_tree.fit(X_train, y_train)
+
