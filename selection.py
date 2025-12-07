@@ -1,6 +1,5 @@
 import os
 import polars as pl
-import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -78,6 +77,8 @@ test_mse = mean_squared_error(y_test, y_pred_test)
 print("Training MSE:", f"{train_mse: .3f}")
 print("Test MSE:", f"{test_mse: .3f}")
 
+ols_test_mse = test_mse
+
 # standarize dataset
 X_mean = X_train.mean(axis=0)
 X_stdv = X_train.std(axis=0)
@@ -138,6 +139,8 @@ for name, coef in zip(predictor_names, ridgeCV.coef_):
 print("\nTrain MSE:", train_mse)
 print("Test MSE :", test_mse)
 
+ridge_test_mse = test_mse
+
 # lasso
 
 # shrinkage path
@@ -188,6 +191,8 @@ test_mse  = mean_squared_error(y_test, y_pred_test)
 
 print("\nLasso Train MSE:", train_mse)
 print("Lasso Test MSE :", test_mse)
+lasso_test_mse = test_mse
+
 
 # PCR with cross validation
 pcr = Pipeline([
@@ -225,6 +230,7 @@ y_pred_test  = linreg_final.predict(X_test_pca)
 
 print("PCR Train MSE:", mean_squared_error(y_train, y_pred_train))
 print("PCR Test MSE :", mean_squared_error(y_test, y_pred_test))
+pcr_test_mse = mean_squared_error(y_test, y_pred_test)
 
 # scree plot
 pca_full = PCA().fit(X_train_std)
