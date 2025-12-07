@@ -7,6 +7,8 @@ from os import getenv
 from pathlib import Path
 from dotenv import load_dotenv
 from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error
 
 #=== Helper to auto-save figures ===
 def save_fig(fig_name, folder="IMAGES", dpi=300):
@@ -43,7 +45,13 @@ df_pl = pl.read_csv(
 print(df_pl.schema)
 print(df_pl.null_count())
 
-df = df_pl.drop("")
+df_pl = df_pl.drop("")
+
+
+df_pl = df_pl.with_columns([
+    (pl.col("Private") == "Yes").cast(pl.Int64).alias("Private_bin")
+]).drop("Private") # 1 if private 0 if public
+
 
 X = df_pl.drop("Apps").to_numpy()
 y = df_pl["Apps"].to_numpy()
@@ -53,3 +61,16 @@ X_train, X_test, y_train, y_test = train_test_split(
     test_size=0.3,
     random_state=123
 )
+
+# part b linear regression
+linreg = LinearRegression()
+linreg.fit(X_train, y_train)
+
+y_pred_train = linreg.predict(X_train)
+y_pred_test = linreg.predict(X_test)
+
+train_mse = mean_squared_error(y_train, y_pred_train)
+test_mse = mean_squared_error(y_test, y_pred_test)
+
+print("Training MSE:", f"{train_mse: .3f}")
+print("Test MSE:", f"{test_mse: .3f}")
