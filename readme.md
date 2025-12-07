@@ -193,3 +193,14 @@ We observe the same results as for the other figures as the test MSE only decrea
 ## Principal Component Regression
 *Figure 3: screeplot*
 ![scree](IMAGES/scree.png)
+From the plot we can see that the best principal components to use are 17, which is the number of variables which means
+that the dataset relations cannot be explained by fewer components in lower dimensions, PCR is still not better at 
+predicting applications than OLS. This can also be seen by the numerical results:
+
+```text
+Best number of components: 17
+PCR Train MSE: 971415.3086714536
+PCR Test MSE : 1371707.746780207
+```
+The MSE's also do not change drastically which means that PCR cannot regularize the dataset by making principal 
+components.
