@@ -84,7 +84,10 @@ X_train_std = (X_train - X_mean) / X_stdv
 X_test_std  = (X_test  - X_mean) / X_stdv
 
 # shrinkage path
+predictor_names = df_pl.drop("Apps").columns
+# lambdas for shrinkage path
 lambdas = 10**np.linspace(5, -2, 100)
+
 coefs = []
 
 for lam in lambdas:
@@ -94,12 +97,24 @@ for lam in lambdas:
 
 coefs = np.array(coefs)
 
-plt.figure(figsize=(8,6))
-plt.plot(-np.log(lambdas), coefs)
-plt.xlabel("-log(lambda)")
-plt.ylabel("Coefficients")
-plt.title("Ridge Coefficient Shrinkage Path")
+# --- Plot ---
+plt.figure(figsize=(12, 8))
+
+for i in range(coefs.shape[1]):
+    plt.plot(
+        np.log10(lambdas),       # nicer scale
+        coefs[:, i],
+        label=predictor_names[i]
+    )
+
+plt.xlabel("log10(lambda)", fontsize=14)
+plt.ylabel("Coefficient value", fontsize=14)
+plt.title("Ridge Coefficient Shrinkage Path", fontsize=16)
 plt.grid(True)
+
+# put legend outside the plot so lines remain visible
+plt.legend(bbox_to_anchor=(1.05, 1), loc="upper left")
+plt.tight_layout()
 save_fig("ridge_shrinkage_path.png", dpi=120)
 
 # cross validation
