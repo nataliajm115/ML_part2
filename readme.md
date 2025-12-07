@@ -90,3 +90,8 @@ lower, which once again shows overfiting. But this higher training error for the
 error performance with an accuracy of 25.2% rather than the 18.9% accuracy of the unpruned tree.
 
 # SELECTION AND REGULARIZATION
+For this report I am going to work through selection and regularization methods with the College dataset of the ISLP 
+book.
+
+## Libraries used:
+

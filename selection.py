@@ -43,6 +43,8 @@ df_pl = pl.read_csv(
 print(df_pl.schema)
 print(df_pl.null_count())
 
+df = df_pl.drop("")
+
 X = df_pl.drop("Apps").to_numpy()
 y = df_pl["Apps"].to_numpy()
 
