@@ -39,15 +39,23 @@ ISLP_DATADIR = Path(
 # EXERCISE 9
 
 usArrest_csv = ISLP_DATADIR / "USArrests.csv"
-df = pl.read_csv(usArrest_csv, infer_schema_length=1000)
+df_pl = pl.read_csv(usArrest_csv, infer_schema_length=1000)
 
-print(df.schema)
-print(df.null_count())
+print(df_pl.schema)
+print(df_pl.null_count())
 
-df = df.select(pl.exclude("rownames")).to_numpy()
+df = df_pl.select(pl.exclude("rownames")).to_numpy()
 
 hc = AgglomerativeClustering(
     n_clusters=None,
     distance_threshold=0,
     linkage="complete"
 ).fit(df)
+
+# matrix
+linkage_matrix = compute_linkage(hc)
+
+# plot dendogram
+plt.figure(figsize=(10, 8))
+dendrogram(linkage_matrix, labels=df_pl["rownames"].to_list())
+save_fig("dendogram.png")

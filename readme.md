@@ -235,3 +235,6 @@ university receives in the US.
 ```python
 
 ```
+
+## Hierarchical clustering:
+![dendogram1](IMAGES/dendogram.png)
