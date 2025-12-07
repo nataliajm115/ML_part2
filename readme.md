@@ -206,5 +206,10 @@ The MSE's also do not change drastically which means that PCR cannot regularize 
 components.
 
 ## Comparison of the four models
+
 *Figure 4: comparison of MSE's of four models*
 ![comparison](IMAGES/model_comparison_mse.png)
+
+From Figure 4 it is seen that the four models behave similarly in terms of test accuracy which means that variables 
+cannot be taken out of the regression as they are important altogether to explain the number of applications a 
+university receives in the US.
