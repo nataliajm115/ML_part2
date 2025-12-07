@@ -150,3 +150,7 @@ Test MSE : 1371707.746
 ```
 From the train and test MSE I got very similar results from the OLS which also indicates similarity with OLS model.
 
+## Lasso Regression
+
+*Figure 2: Lasso regression shrinkage path*
+![lasso](IMAGES/lasso_shrinkage.png)
