@@ -117,5 +117,36 @@ In figure 1 we observe the shrinkage path of all the variables after running rid
 already infer the most relevant variables (like Apps, enroll or Top10perc) but here are the nummerical results:
 
 ```text
+=== Ridge Regression Results ===
 Best lambda (alpha): 0.001
+
+Coefficients:
+  Accept          :  4306.6001
+  Enroll          : -1372.8891
+  Top10perc       :  1028.3982
+  Top25perc       :  -380.6369
+  F.Undergrad     :   529.9117
+  P.Undergrad     :    37.5073
+  Outstate        :  -317.9279
+  Room.Board      :   108.7299
+  Books           :    -3.6582
+  Personal        :    -1.0222
+  PhD             :  -168.2810
+  Terminal        :   -20.0571
+  S.F.Ratio       :    36.5901
+  perc.alumni     :     5.7278
+  Expend          :   323.4553
+  Grad.Rate       :    97.8463
+  Private_bin     :  -211.9705
 ```
+From these results we can infer a couple of things. The best alpha is 0.001, which is pretty small and indicates that 
+the ridge regularization barely shrinks the coefficients, which means it is very similar to the OLS. The data gives no 
+penalty to having a lot of variables. The largest coefficients showcase the strongest associations with the response, 
+they are: Accept, Top10Percent, Expend, and F.Undergrad. Same goes for negative associations like Enroll or Private_bin.
+
+```text
+Train MSE: 971415.308
+Test MSE : 1371707.746
+```
+From the train and test MSE I got very similar results from the OLS which also indicates similarity with OLS model.
+
