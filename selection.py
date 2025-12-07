@@ -8,7 +8,7 @@ from os import getenv
 from pathlib import Path
 from dotenv import load_dotenv
 from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LinearRegression, Ridge, RidgeCV
+from sklearn.linear_model import LinearRegression, Ridge, RidgeCV, Lasso, LassoCV
 from sklearn.metrics import mean_squared_error
 
 #=== Helper to auto-save figures ===
@@ -135,3 +135,39 @@ for name, coef in zip(predictor_names, ridgeCV.coef_):
 
 print("\nTrain MSE:", train_mse)
 print("Test MSE :", test_mse)
+
+# lasso
+
+# shrinkage path
+lambdas = 10**np.linspace(2, -3, 100)   # Lasso prefers smaller λ ranges
+coefs_lasso = []
+
+for lam in lambdas:
+    lasso = Lasso(alpha=lam, max_iter=10000)
+    lasso.fit(X_train_std, y_train)
+    coefs_lasso.append(lasso.coef_)
+
+coefs_lasso = np.array(coefs_lasso)
+
+plt.figure(figsize=(12, 8))
+
+for i in range(coefs.shape[1]):
+    plt.plot(np.log10(lambdas), coefs[:, i], label=predictor_names[i])
+
+plt.xlabel("log10(lambda)", fontsize=14)
+plt.ylabel("Coefficient value", fontsize=14)
+plt.title("Lasso Coefficient Shrinkage Path", fontsize=16)
+plt.grid(True)
+
+plt.legend(bbox_to_anchor=(1.05, 1), loc="upper left")
+plt.tight_layout()
+save_fig("lasso_shrinkage.csv")
+
+# cross-validation
+alphas = 10**np.linspace(-3, 1, 100)
+
+lassoCV = LassoCV(alphas=alphas, cv=10, max_iter=20000)
+lassoCV.fit(X_train_std, y_train)
+
+print("\n=== Lasso Regression Results ===")
+print(f"Best lambda (alpha): {lassoCV.alpha_}\n")
