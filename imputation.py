@@ -1,0 +1,53 @@
+import os
+import pandas as pd
+import polars as pl
+import numpy as np
+import matplotlib.pyplot as plt
+
+from os import getenv
+from pathlib import Path
+from dotenv import load_dotenv
+from sklearn.cluster import AgglomerativeClustering, KMeans
+from ISLP.cluster import compute_linkage
+from scipy.cluster.hierarchy import dendrogram, cut_tree, linkage
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+
+
+# === Helper to auto-save figures ===
+def save_fig(fig_name, folder="IMAGES", dpi=300):
+    """
+        Save the current matplotlib/seaborn figure into IMAGES/ folder.
+
+        Parameters:
+        - fig_name: str, filename like "plot1.png"
+        - folder: str, default "IMAGES"
+        - dpi: int, resolution (default 300)
+        """
+    os.makedirs(folder, exist_ok=True)  # ensure folder exists
+    path = os.path.join(folder, fig_name)
+    plt.savefig(path, dpi=dpi, bbox_inches="tight")
+    plt.close()
+    print(f"[INFO] Figure saved to {path}")
+
+load_dotenv(".envrc")
+
+ISLP_DATADIR = Path(
+    getenv("ISLP_DATADIR") or "/home/natal/ML/ALL CSV FILES - 2nd Edition"
+)
+
+# EXERCISE 9
+
+usArrest_csv = ISLP_DATADIR / "USArrests.csv"
+df = pl.read_csv(usArrest_csv, infer_schema_length=1000)
+
+print(df.schema)
+print(df.null_count())
+
+df = df.select(pl.exclude("rownames")).to_numpy()
+
+hc = AgglomerativeClustering(
+    n_clusters=None,
+    distance_threshold=0,
+    linkage="complete"
+).fit(df)
