@@ -94,6 +94,21 @@ For this report I am going to work through selection and regularization methods 
 book.
 
 ## Libraries used:
+```python
+import os
+import polars as pl
+import matplotlib.pyplot as plt
+import numpy as np
+
+from os import getenv
+from pathlib import Path
+from dotenv import load_dotenv
+from sklearn.model_selection import train_test_split, GridSearchCV
+from sklearn.linear_model import LinearRegression, Ridge, RidgeCV, Lasso, LassoCV
+from sklearn.metrics import mean_squared_error
+from sklearn.decomposition import PCA
+from sklearn.pipeline import Pipeline
+```
 
 ## Linear regression
 First I was asked to perform linear regression and fit it to the training data to see the test error. For this I firstly
@@ -213,3 +228,10 @@ components.
 From Figure 4 it is seen that the four models behave similarly in terms of test accuracy which means that variables 
 cannot be taken out of the regression as they are important altogether to explain the number of applications a 
 university receives in the US.
+
+# Imputation, Clustering, & Recommender systems
+
+## Libraries used:
+```python
+
+```
