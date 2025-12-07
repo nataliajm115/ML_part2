@@ -7,7 +7,7 @@ from os import getenv
 from pathlib import Path
 from dotenv import load_dotenv
 from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LinearRegression
+from sklearn.linear_model import LinearRegression, Ridge, RidgeCV
 from sklearn.metrics import mean_squared_error
 
 #=== Helper to auto-save figures ===
@@ -74,3 +74,12 @@ test_mse = mean_squared_error(y_test, y_pred_test)
 
 print("Training MSE:", f"{train_mse: .3f}")
 print("Test MSE:", f"{test_mse: .3f}")
+
+# standarize dataset
+X_mean = X_train.mean(axis=0)
+X_stdv = X_train.std(axis=0)
+
+X_train_std = (X_train - X_mean) / X_stdv
+X_test_std  = (X_test  - X_mean) / X_stdv
+
+# shrinkage path
