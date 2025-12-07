@@ -189,3 +189,7 @@ Lasso Train MSE: 971415.308
 Lasso Test MSE : 1371698.613
 ```
 We observe the same results as for the other figures as the test MSE only decreases by a small factor.
+
+## Principal Component Regression
+*Figure 3: screeplot*
+![scree](IMAGES/scree.png)
