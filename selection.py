@@ -161,7 +161,7 @@ plt.grid(True)
 
 plt.legend(bbox_to_anchor=(1.05, 1), loc="upper left")
 plt.tight_layout()
-save_fig("lasso_shrinkage.csv")
+save_fig("lasso_shrinkage.png")
 
 # cross-validation
 alphas = 10**np.linspace(-3, 1, 100)
