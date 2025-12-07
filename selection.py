@@ -210,3 +210,18 @@ grid.fit(X_train_std, y_train)
 
 best_k = grid.best_params_["pca__n_components"]
 print("Best number of components:", best_k)
+
+# fit model
+pca_final = PCA(n_components=best_k)
+X_train_pca = pca_final.fit_transform(X_train_std)
+X_test_pca  = pca_final.transform(X_test_std)
+
+linreg_final = LinearRegression()
+linreg_final.fit(X_train_pca, y_train)
+
+# mse's
+y_pred_train = linreg_final.predict(X_train_pca)
+y_pred_test  = linreg_final.predict(X_test_pca)
+
+print("PCR Train MSE:", mean_squared_error(y_train, y_pred_train))
+print("PCR Test MSE :", mean_squared_error(y_test, y_pred_test))
