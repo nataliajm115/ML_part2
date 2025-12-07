@@ -151,6 +151,36 @@ Test MSE : 1371707.746
 From the train and test MSE I got very similar results from the OLS which also indicates similarity with OLS model.
 
 ## Lasso Regression
-
 *Figure 2: Lasso regression shrinkage path*
 ![lasso](IMAGES/lasso_shrinkage.png)
+
+```text
+=== Lasso Regression Results ===
+Best lambda (alpha): 0.001
+
+Coefficients:
+  Accept          :  4306.6576
+  Enroll          : -1372.9725
+  Top10perc       :  1028.4146
+  Top25perc       :  -380.6485
+  F.Undergrad     :   529.9433
+  P.Undergrad     :    37.5043
+  Outstate        :  -317.9310
+  Room.Board      :   108.7234
+  Books           :    -3.6574
+  Personal        :    -1.0211
+  PhD             :  -168.2811
+  Terminal        :   -20.0542
+  S.F.Ratio       :    36.5873
+  perc.alumni     :     5.7289
+  Expend          :   323.4496
+  Grad.Rate       :    97.8427
+  Private_bin     :  -211.9690
+```
+
+```text
+Lasso Train MSE: 971415.308
+Lasso Test MSE : 1371698.613
+```
+
+Test MSE decreases by small amount
