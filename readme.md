@@ -95,3 +95,15 @@ book.
 
 ## Libraries used:
 
+## Linear regression
+First I was asked to perform linear regression and fit it to the training data to see the test error. For this I firstly
+dropped the university names as it is not relevant for my inference and then encoded private as 1 and public as 0. Then,
+I divided the data into train and test with the sklearn library. 
+```text
+Training MSE:  971415.309
+Test MSE:  1371707.747
+```
+These values are large because the response variable itself takes really large values so an error can produce squared 
+errors in the millions. That being said, the test error is much higher than the training error which may imply 
+overfitting to the training set.
+
