@@ -7,9 +7,11 @@ import numpy as np
 from os import getenv
 from pathlib import Path
 from dotenv import load_dotenv
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.linear_model import LinearRegression, Ridge, RidgeCV, Lasso, LassoCV
 from sklearn.metrics import mean_squared_error
+from sklearn.decomposition import PCA
+from sklearn.pipeline import Pipeline
 
 #=== Helper to auto-save figures ===
 def save_fig(fig_name, folder="IMAGES", dpi=300):
@@ -186,3 +188,25 @@ test_mse  = mean_squared_error(y_test, y_pred_test)
 
 print("\nLasso Train MSE:", train_mse)
 print("Lasso Test MSE :", test_mse)
+
+# PCR with cross validation
+pcr = Pipeline([
+    ("pca", PCA()),
+    ("linreg", LinearRegression())
+])
+
+n_components = list(range(1, X_train_std.shape[1] + 1))
+
+param_grid = {"pca__n_components": n_components}
+
+grid = GridSearchCV(
+    pcr,
+    param_grid,
+    cv=10,
+    scoring="neg_mean_squared_error"
+)
+
+grid.fit(X_train_std, y_train)
+
+best_k = grid.best_params_["pca__n_components"]
+print("Best number of components:", best_k)
