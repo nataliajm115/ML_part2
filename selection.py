@@ -2,6 +2,7 @@ import os
 import polars as pl
 import pandas as pd
 import matplotlib.pyplot as plt
+import numpy as np
 
 from os import getenv
 from pathlib import Path
@@ -83,3 +84,23 @@ X_train_std = (X_train - X_mean) / X_stdv
 X_test_std  = (X_test  - X_mean) / X_stdv
 
 # shrinkage path
+lambdas = 10**np.linspace(5, -2, 100)
+coefs = []
+
+for lam in lambdas:
+    ridge = Ridge(alpha=lam)
+    ridge.fit(X_train_std, y_train)
+    coefs.append(ridge.coef_)
+
+coefs = np.array(coefs)
+
+plt.figure(figsize=(8,6))
+plt.plot(-np.log(lambdas), coefs)
+plt.xlabel("-log(lambda)")
+plt.ylabel("Coefficients")
+plt.title("Ridge Coefficient Shrinkage Path")
+plt.grid(True)
+save_fig("ridge_shrinkage_path.png", dpi=120)
+
+
+
