@@ -171,3 +171,18 @@ lassoCV.fit(X_train_std, y_train)
 
 print("\n=== Lasso Regression Results ===")
 print(f"Best lambda (alpha): {lassoCV.alpha_}\n")
+
+# coefficients
+print("Coefficients:")
+for name, coef in zip(predictor_names, lassoCV.coef_):
+    print(f"  {name:15s} : {coef:10.4f}")
+
+# mse
+y_pred_train = lassoCV.predict(X_train_std)
+y_pred_test  = lassoCV.predict(X_test_std)
+
+train_mse = mean_squared_error(y_train, y_pred_train)
+test_mse  = mean_squared_error(y_test, y_pred_test)
+
+print("\nLasso Train MSE:", train_mse)
+print("Lasso Test MSE :", test_mse)
