@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 from os import getenv
 from pathlib import Path
 from dotenv import load_dotenv
+from sklearn.model_selection import train_test_split
 
 #=== Helper to auto-save figures ===
 def save_fig(fig_name, folder="IMAGES", dpi=300):
@@ -32,3 +33,21 @@ ISLP_DATADIR = Path(
 
 College_csv = ISLP_DATADIR / "College.csv"
 
+df_pl = pl.read_csv(
+    College_csv,
+    null_values=["?", "NA", ""],
+    infer_schema_length=1000,
+)
+
+# Inspect dtypes
+print(df_pl.schema)
+print(df_pl.null_count())
+
+X = df_pl.drop("Apps").to_numpy()
+y = df_pl["Apps"].to_numpy()
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.3,
+    random_state=123
+)
