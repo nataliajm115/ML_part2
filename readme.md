@@ -153,6 +153,8 @@ From the train and test MSE I got very similar results from the OLS which also i
 ## Lasso Regression
 *Figure 2: Lasso regression shrinkage path*
 ![lasso](IMAGES/lasso_shrinkage.png)
+The shrinkage path for Lasso regression is very similar to the ridge one but the variables go to 0 faster, however it 
+does not give us new information about regularization.
 
 ```text
 === Lasso Regression Results ===
@@ -177,10 +179,13 @@ Coefficients:
   Grad.Rate       :    97.8427
   Private_bin     :  -211.9690
 ```
+For the numerical results of the regression, they are also very close to the ridge regression also having the same best 
+alpha. This means that there is no variable that should definitely be excluded as the main difference between lasso and 
+ridge is that lasso accounts for which variables should be dropped out of the dataset making them go to 0 faster. But in
+this case for  this dataset it is not so clear.
 
 ```text
 Lasso Train MSE: 971415.308
 Lasso Test MSE : 1371698.613
 ```
-
-Test MSE decreases by small amount
+We observe the same results as for the other figures as the test MSE only decreases by a small factor.
