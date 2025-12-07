@@ -107,3 +107,7 @@ These values are large because the response variable itself takes really large v
 errors in the millions. That being said, the test error is much higher than the training error which may imply 
 overfitting to the training set.
 
+## Ridge Regression
+*Figure 1: ridge shrinkage path*
+
+![shrinkage_ridge](IMAGES/ridge_shrinkage_path.png)
