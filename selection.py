@@ -242,3 +242,15 @@ plt.ylabel("Cumulative Variance Explained")
 plt.title("PCR Scree Plot")
 plt.grid(True)
 save_fig("scree.png")
+
+# comparison of four models
+methods = ["OLS", "Ridge", "Lasso", "PCR"]
+mse_vals = [ols_test_mse, ridge_test_mse, lasso_test_mse, pcr_test_mse]
+
+plt.figure(figsize=(8,6))
+plt.bar(methods, mse_vals)
+plt.ylabel("Test MSE")
+plt.title("Comparison of Test MSE Across Models")
+plt.grid(axis="y")
+
+save_fig("model_comparison_mse.png")
