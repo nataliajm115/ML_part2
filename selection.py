@@ -123,15 +123,15 @@ alphas = 10**np.linspace(-3, 3, 100)
 ridgeCV = RidgeCV(alphas=alphas)
 ridgeCV.fit(X_train_std, y_train)
 
-print("Best lambda (alpha):", ridgeCV.alpha_)
-print("Ridge coefficients:", ridgeCV.coef_)
+# predictor names in correct order
+predictor_names = df_pl.drop("Apps").columns
 
-# mse's
-y_pred_train = ridgeCV.predict(X_train_std)
-y_pred_test  = ridgeCV.predict(X_test_std)
+print("\n=== Ridge Regression Results ===")
+print(f"Best lambda (alpha): {ridgeCV.alpha_}\n")
 
-train_mse = mean_squared_error(y_train, y_pred_train)
-test_mse  = mean_squared_error(y_test, y_pred_test)
+print("Coefficients:")
+for name, coef in zip(predictor_names, ridgeCV.coef_):
+    print(f"  {name:15s} : {coef:10.4f}")
 
-print("Ridge Train MSE:", train_mse)
-print("Ridge Test MSE:", test_mse)
+print("\nTrain MSE:", train_mse)
+print("Test MSE :", test_mse)

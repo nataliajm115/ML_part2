@@ -98,7 +98,9 @@ book.
 ## Linear regression
 First I was asked to perform linear regression and fit it to the training data to see the test error. For this I firstly
 dropped the university names as it is not relevant for my inference and then encoded private as 1 and public as 0. Then,
-I divided the data into train and test with the sklearn library. 
+I divided the data into train and test with the sklearn library. I used Apps as the response and all the other variables 
+as regressors.
+
 ```text
 Training MSE:  971415.309
 Test MSE:  1371707.747
@@ -109,5 +111,11 @@ overfitting to the training set.
 
 ## Ridge Regression
 *Figure 1: ridge shrinkage path*
-
 ![shrinkage_ridge](IMAGES/ridge_shrinkage_path.png)
+
+In figure 1 we observe the shrinkage path of all the variables after running ridge regression. From this figure we can 
+already infer the most relevant variables (like Apps, enroll or Top10perc) but here are the nummerical results:
+
+```text
+Best lambda (alpha): 0.001
+```
