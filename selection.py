@@ -225,3 +225,14 @@ y_pred_test  = linreg_final.predict(X_test_pca)
 
 print("PCR Train MSE:", mean_squared_error(y_train, y_pred_train))
 print("PCR Test MSE :", mean_squared_error(y_test, y_pred_test))
+
+# scree plot
+pca_full = PCA().fit(X_train_std)
+explained_var = np.cumsum(pca_full.explained_variance_ratio_)
+
+plt.plot(range(1, len(explained_var)+1), explained_var, marker='o')
+plt.xlabel("Number of Components")
+plt.ylabel("Cumulative Variance Explained")
+plt.title("PCR Scree Plot")
+plt.grid(True)
+save_fig("scree.png")
