@@ -204,3 +204,7 @@ PCR Test MSE : 1371707.746780207
 ```
 The MSE's also do not change drastically which means that PCR cannot regularize the dataset by making principal 
 components.
+
+## Comparison of the four models
+*Figure 4: comparison of MSE's of four models*
+![comparison](IMAGES/model_comparison_mse.png)
