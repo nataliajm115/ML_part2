@@ -105,7 +105,7 @@ save_fig("ridge_shrinkage_path.png", dpi=120)
 # cross validation
 alphas = 10**np.linspace(-3, 3, 100)
 
-ridgeCV = RidgeCV(alphas=alphas, store_cv_values=False)
+ridgeCV = RidgeCV(alphas=alphas)
 ridgeCV.fit(X_train_std, y_train)
 
 print("Best lambda (alpha):", ridgeCV.alpha_)
@@ -120,4 +120,3 @@ test_mse  = mean_squared_error(y_test, y_pred_test)
 
 print("Ridge Train MSE:", train_mse)
 print("Ridge Test MSE:", test_mse)
-
