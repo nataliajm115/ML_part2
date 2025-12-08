@@ -211,3 +211,29 @@ plt.xlabel("PC1")
 plt.ylabel("PC2")
 plt.grid(True)
 save_fig("kmeans_raw_vs_pca.png")
+
+# k means scaled
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+km_scaled = KMeans(n_clusters=3, n_init=20, random_state=123)
+clusters_scaled = km_scaled.fit_predict(X_scaled)
+
+# Compare with true labels
+table_scaled = pd.crosstab(y, clusters_scaled,
+                           rownames=["True Class"],
+                           colnames=["Cluster"])
+print("K = 3 on SCALED data:")
+print(table_scaled)
+
+PC1 = scores[:, 0]
+PC2 = scores[:, 1]
+
+plt.figure(figsize=(7, 5))
+plt.scatter(PC1, PC2, c=clusters_scaled, cmap="tab10", s=70, edgecolor="k")
+
+plt.title("K-means Clustering with K = 3 (Scaled Data)")
+plt.xlabel("PC1")
+plt.ylabel("PC2")
+plt.grid(True)
+save_fig("kmeans_scaled.png")

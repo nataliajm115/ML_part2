@@ -379,3 +379,14 @@ True Class
 From running K-means, K= 3 on raw data rather than using only the first two main components we can observe the same 
 results. This is because of how we created the clearly separated classes, but this may not give the same results for 
 the majority of other datasets in which classes are not so separated. 
+
+## KMeans K = 3 with scaled standard deviation to 1
+```text
+Cluster      0   1   2
+True Class            
+0            0   0  20
+1            0  20   0
+2           20   0   0
+```
+
+![scaled_k](IMAGES/kmeans_scaled.png)
