@@ -376,6 +376,6 @@ True Class
 ```
 ![raw_vs_fitted](IMAGES/kmeans_raw_vs_pca.png)
 
-From running K-means, K= 3 on raw data rather than scaled we can observe the same results as with scaled variables 
-because of how we created the clearly separated classes, but this may not give the same results for the majority of 
-other datasets in which classes are not so separated. 
+From running K-means, K= 3 on raw data rather than using only the first two main components we can observe the same 
+results. This is because of how we created the clearly separated classes, but this may not give the same results for 
+the majority of other datasets in which classes are not so separated. 
