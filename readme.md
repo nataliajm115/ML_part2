@@ -314,3 +314,8 @@ this.
 
 *Figure 6: plots for PCA*
 ![plot_pca](IMAGES/scree_and_cummulative.png)
+
+## K-Means clustering
+### K = 3
+### K = 2
+### K = 4

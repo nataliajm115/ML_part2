@@ -160,3 +160,37 @@ ax[1].set_ylabel("Cumulative Variance Ratio")
 ax[1].grid(True)
 
 save_fig("scree_and_cummulative.png")
+
+# k-means
+for K in [2, 3, 4]:
+    print(f"\n==============================")
+    print(f"💠 K-Means with K = {K}")
+    print(f"==============================")
+
+    km = KMeans(n_clusters=K, n_init=20, random_state=123)
+    clusters = km.fit_predict(X_scaled)
+
+    # Create a contingency table comparing true class vs. cluster assignment
+    table = pd.crosstab(y, clusters, rownames=["True Class"], colnames=["Cluster"])
+    print(table)
+
+scores = pca.transform(X_scaled)   # PCA scores
+PC1 = scores[:, 0]
+PC2 = scores[:, 1]
+
+K_values = [2, 3, 4]
+
+for K in K_values:
+    km = KMeans(n_clusters=K, n_init=20, random_state=123)
+    clusters = km.fit_predict(X_scaled)
+
+    # Plot
+    plt.figure(figsize=(7, 5))
+    plt.scatter(PC1, PC2, c=clusters, cmap="tab10", s=60)
+
+    plt.xlabel("PC1")
+    plt.ylabel("PC2")
+    plt.title(f"K-means Clustering on PCA Scores (K={K})")
+
+    plt.grid(True)
+    save_fig(f"kmeans_{K}.png")
