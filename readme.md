@@ -364,3 +364,14 @@ For K = 4, the model divides the right class intp two sub-clusters.
 
 From these three K-Means fittings we can infer that the right class has the highest variance (probably because of the 
 outlier with PC2 close to -2.5)
+
+## K = 3 on raw data
+```text
+K = 3 on RAW data:
+Cluster      0   1   2
+True Class            
+0            0   0  20
+1            0  20   0
+2           20   0   0
+```
+![raw_vs_fitted](IMAGES/kmeans_raw_vs_pca.png)

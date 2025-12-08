@@ -194,3 +194,20 @@ for K in K_values:
 
     plt.grid(True)
     save_fig(f"kmeans_{K}.png")
+
+# k = 3 on raw data
+km_raw = KMeans(n_clusters=3, n_init=20, random_state=123)
+clusters_raw = km_raw.fit_predict(X)   # X is raw, unscaled
+
+# Compare true labels vs cluster assignments
+table_raw = pd.crosstab(y, clusters_raw, rownames=["True Class"], colnames=["Cluster"])
+print("K = 3 on RAW data:")
+print(table_raw)
+
+plt.figure(figsize=(7,5))
+plt.scatter(PC1, PC2, c=clusters_raw, cmap="tab10", s=60)
+plt.title("K-means (K=3) on RAW Data")
+plt.xlabel("PC1")
+plt.ylabel("PC2")
+plt.grid(True)
+save_fig("kmeans_raw_vs_pca.png")
