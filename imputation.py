@@ -74,3 +74,16 @@ dendrogram(
 plt.axhline(y=cut_height, color='red', linestyle='--')
 plt.title(f"Dendrogram with cut at height = {cut_height:.2f}")
 save_fig("cut_dendogram.png")
+
+X = df_pl.select(pl.exclude("rownames")).to_numpy()
+
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+linkage_matrix_scaled = linkage(X_scaled, method="complete", metric="euclidean")
+
+labels = df_pl["rownames"].to_list()
+
+plt.figure(figsize=(10, 8))
+dendrogram(linkage_matrix_scaled, labels=labels)
+plt.title("Dendrogram (Scaled Variables)")
