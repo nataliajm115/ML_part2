@@ -230,6 +230,8 @@ cannot be taken out of the regression as they are important altogether to explai
 university receives in the US.
 
 # Imputation, Clustering, & Recommender systems
+For this exercise I am going to analyse the USArrests dataset in order to make assumptions about crime rates in the 
+different states of the US.
 
 ## Libraries used:
 ```python
@@ -237,4 +239,14 @@ university receives in the US.
 ```
 
 ## Hierarchical clustering:
+I firstly performed hierarchical clustering in order to assess what is the best way to cluster state crime rates:
+
+*Figure 1: Dendogram*
 ![dendogram1](IMAGES/dendogram.png)
+
+From Figure 1 I can therefore analyse that two groups or clusters merge very early (at nearly 300 height which is the
+total dataset). The left cluster merges around height 100 and the right cluster merges around height 150. Because they 
+merge so early there is high dissimilarity between the two clusters which is what we want to cluster the data. 
+The left cluster merges at low heights so they have similar values for their variables. This cluster contains mainly 
+southern and western states which share high-crime profiles. The right cluster includes ythe rest of the states which 
+merge before the other one and they have lower-crime rates.
