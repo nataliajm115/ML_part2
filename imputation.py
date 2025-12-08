@@ -124,3 +124,18 @@ y = np.array([0]*n_per_class + [1]*n_per_class + [2]*n_per_class)
 
 print("Shape of X:", X.shape)  # should be (60, 50)
 print("Shape of y:", y.shape)  # should be (60,)
+
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+pca = PCA()           # all components
+pca.fit(X_scaled)
+scores = pca.transform(X_scaled)      # PCA scores
+loadings = pca.components_
+
+# explained variance
+explained_var = pd.DataFrame(
+    pca.explained_variance_,
+    columns=["Explained Variance (λ)"]
+)
+print(explained_var.to_string())
