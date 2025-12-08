@@ -139,3 +139,24 @@ explained_var = pd.DataFrame(
     columns=["Explained Variance (λ)"]
 )
 print(explained_var.to_string())
+
+
+fig, ax = plt.subplots(1,2, figsize=(14,5))
+
+# Scree plot
+ax[0].plot(range(1, len(pca.explained_variance_ratio_)+1),
+           pca.explained_variance_ratio_, marker='o')
+ax[0].set_title("Scree Plot")
+ax[0].set_xlabel("PC")
+ax[0].set_ylabel("Explained Variance Ratio")
+ax[0].grid(True)
+
+# Cumulative plot
+ax[1].plot(range(1, len(pca.explained_variance_ratio_)+1),
+           np.cumsum(pca.explained_variance_ratio_), marker='o')
+ax[1].set_title("Cumulative Explained Variance")
+ax[1].set_xlabel("PC")
+ax[1].set_ylabel("Cumulative Variance Ratio")
+ax[1].grid(True)
+
+save_fig("scree_and_cummulative.png")
