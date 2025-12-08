@@ -251,5 +251,8 @@ The left cluster merges at low heights so they have similar values for their var
 southern and western states which share high-crime profiles. The right cluster includes the rest of the states which 
 merge before the other one, and they have lower-crime rates.
 
-In order to obtain three different clusters we would have to cut at height 150:
+In order to obtain three different clusters, the height needed for this specific dataset is 102.86, and the resulting 
+dendogram would be:
 
+*Figure 2: Cut dendogram for 3 clusters*
+![cut](IMAGES/cut_dendogram.png)
