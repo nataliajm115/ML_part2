@@ -317,5 +317,38 @@ this.
 
 ## K-Means clustering
 ### K = 3
+```text
+==============================
+💠 K-Means with K = 3
+==============================
+Cluster      0   1   2
+True Class            
+0            0   0  20
+1            0  20   0
+2           20   0   0
+```
+![k3](IMAGES/kmeans_3.png)
 ### K = 2
+```text
+==============================
+💠 K-Means with K = 2
+==============================
+Cluster      0   1
+True Class        
+0           20   0
+1            0  20
+2           20   0
+```
+![k2](IMAGES/kmeans_2.png)
 ### K = 4
+```text
+==============================
+💠 K-Means with K = 4
+==============================
+Cluster      0   1  2   3
+True Class               
+0           20   0  0   0
+1            0   0  9  11
+2            0  20  0   0
+```
+![k4](IMAGES/kmeans_4.png)
