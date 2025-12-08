@@ -258,4 +258,4 @@ dendogram would be:
 
 ## Dendogram after scaling to std of 1
 *Figure 3: dendogram with scaled variables*
-![scaled](IMAGES/cut_dendogram.png)
+![scaled](IMAGES/scaled.png)
