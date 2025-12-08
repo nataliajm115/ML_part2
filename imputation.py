@@ -59,3 +59,18 @@ linkage_matrix = compute_linkage(hc)
 plt.figure(figsize=(10, 8))
 dendrogram(linkage_matrix, labels=df_pl["rownames"].to_list())
 save_fig("dendogram.png")
+
+clusters = cut_tree(linkage_matrix, n_clusters=3).reshape(-1)
+cut_height = linkage_matrix[-3, 2]
+print(cut_height)
+
+plt.figure(figsize=(12, 7))
+dendrogram(
+    linkage_matrix,
+    labels=df_pl["rownames"].to_list(),
+)
+
+# Plot the horizontal cut line
+plt.axhline(y=cut_height, color='red', linestyle='--')
+plt.title(f"Dendrogram with cut at height = {cut_height:.2f}")
+save_fig("cut_dendogram.png")

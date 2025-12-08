@@ -248,5 +248,8 @@ From Figure 1 I can therefore analyse that two groups or clusters merge very ear
 total dataset). The left cluster merges around height 100 and the right cluster merges around height 150. Because they 
 merge so early there is high dissimilarity between the two clusters which is what we want to cluster the data. 
 The left cluster merges at low heights so they have similar values for their variables. This cluster contains mainly 
-southern and western states which share high-crime profiles. The right cluster includes ythe rest of the states which 
-merge before the other one and they have lower-crime rates.
+southern and western states which share high-crime profiles. The right cluster includes the rest of the states which 
+merge before the other one, and they have lower-crime rates.
+
+In order to obtain three different clusters we would have to cut at height 150:
+
