@@ -302,49 +302,15 @@ For this exercise I was asked to generate a dataset with three classes: one clas
 5                 0.349033
 6                 0.344256
 7                 0.331683
-8                 0.277500
-9                 0.262171
-10                0.251228
-11                0.235320
-12                0.216159
-13                0.211454
-14                0.194030
-15                0.186327
-16                0.179440
-17                0.160118
-18                0.153649
-19                0.143220
-20                0.136482
-21                0.134778
-22                0.116357
-23                0.109144
-24                0.098002
-25                0.087814
-26                0.081034
-27                0.076412
-28                0.068794
-29                0.066661
-30                0.062405
-31                0.058376
-32                0.055693
-33                0.044080
-34                0.042179
-35                0.035982
-36                0.033314
-37                0.031303
-38                0.024098
-39                0.022597
-40                0.021313
-41                0.018645
-42                0.015122
-43                0.012244
-44                0.009754
-45                0.008308
-46                0.006408
-47                0.004591
-48                0.003153
+.
+.
+.
 49                0.001988
 ```
+From the explained variance for all variables we can observe that we can explain the dataset with a single first 
+component, we do not need the whole matrix with the high number of variables. The structure of the dataset is 
+1-dimensional, PC1 captures all separation between the three classes. The plots produced in Figure 6 further showcase 
+this.
 
 *Figure 6: plots for PCA*
 ![plot_pca](IMAGES/scree_and_cummulative.png)
