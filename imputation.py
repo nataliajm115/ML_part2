@@ -88,3 +88,14 @@ plt.figure(figsize=(10, 8))
 dendrogram(linkage_matrix_scaled, labels=labels)
 plt.title("Dendrogram (Scaled Variables)")
 save_fig("scaled.png")
+
+#variance
+# Compute variance for each numeric column
+vars_df = (
+    df_pl
+    .select(pl.exclude("rownames"))
+    .var()
+)
+
+print("📊 Variance of each variable:")
+print(vars_df)

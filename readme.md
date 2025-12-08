@@ -264,3 +264,21 @@ From Figure 3 we can observe that scaling variables changes the clustering struc
 contribute equally to the Euclidean distance. Now the merges happen at lower values (as it is now in standard deviations
 ). Two large clusters form at height 6, then at 4.4 we have another merge from two subclusters in the left (orange and 
 green) and another merge from the two subclusters to the right (red and purple).
+
+## Implications of scaling
+*Figure 4: variances*
+```text
+┌───────────┬─────────────┬────────────┬───────────┐
+│ Murder    ┆ Assault     ┆ UrbanPop   ┆ Rape      │
+│ ---       ┆ ---         ┆ ---        ┆ ---       │
+│ f64       ┆ f64         ┆ f64        ┆ f64       │
+╞═══════════╪═════════════╪════════════╪═══════════╡
+│ 18.970465 ┆ 6945.165714 ┆ 209.518776 ┆ 87.729159 │
+└───────────┴─────────────┴────────────┴───────────┘
+```
+
+Scaling variables has a substantial effect on hierarchical clustering. Before scaling, variables with higher variance 
+dominated the clustering, such as Assault which has a significantly larger variance than the rest of variables.
+As a result, the unscaled dendogram grouped based on these variables. After scaling, every 
+variable contribute equally, this produces a much more balanced clustering structure at much lower values. Thus, 
+variables should be scaled before computing clustering, especially when Euclidean distance is used. 
