@@ -99,3 +99,28 @@ vars_df = (
 
 print("📊 Variance of each variable:")
 print(vars_df)
+
+# EXERCISE 10
+np.random.seed(123)   # for reproducibility
+
+n_per_class = 20
+p = 50   # number of variables
+
+# ---- Mean vectors for each class (50-dimensional shifts) ----
+mean_1 = np.zeros(p)                # class 1 centered at 0
+mean_2 = np.ones(p) * 3             # class 2 centered at +3
+mean_3 = np.ones(p) * -3            # class 3 centered at -3
+
+# ---- Generate 20 observations for each class ----
+class1 = np.random.normal(loc=mean_1, scale=1, size=(n_per_class, p))
+class2 = np.random.normal(loc=mean_2, scale=1, size=(n_per_class, p))
+class3 = np.random.normal(loc=mean_3, scale=1, size=(n_per_class, p))
+
+# ---- Combine into one dataset ----
+X = np.vstack([class1, class2, class3])
+
+# ---- Create class labels ----
+y = np.array([0]*n_per_class + [1]*n_per_class + [2]*n_per_class)
+
+print("Shape of X:", X.shape)  # should be (60, 50)
+print("Shape of y:", y.shape)  # should be (60,)

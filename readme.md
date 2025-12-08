@@ -237,6 +237,7 @@ different states of the US.
 ```python
 
 ```
+## EXERCISE 9
 
 ## Hierarchical clustering:
 I firstly performed hierarchical clustering in order to assess what is the best way to cluster state crime rates:
@@ -282,3 +283,12 @@ dominated the clustering, such as Assault which has a significantly larger varia
 As a result, the unscaled dendogram grouped based on these variables. After scaling, every 
 variable contribute equally, this produces a much more balanced clustering structure at much lower values. Thus, 
 variables should be scaled before computing clustering, especially when Euclidean distance is used. 
+
+## EXERCISE 10
+
+## Create simulated dataset
+For this exercise I was asked to generate a dataset with three classes: one class centered at 0, another one centered at
+3 in all 50 variables and another one centered at -3 in all 50 variables.
+
+## PCA
+
