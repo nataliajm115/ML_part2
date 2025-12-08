@@ -328,6 +328,9 @@ True Class
 2           20   0   0
 ```
 ![k3](IMAGES/kmeans_3.png)
+As we can see, K-means with K=3 perfectly separates the three artificially created classes which makes sense as the 
+three classes are very much separated by default.
+
 ### K = 2
 ```text
 ==============================
@@ -340,6 +343,10 @@ True Class
 2           20   0
 ```
 ![k2](IMAGES/kmeans_2.png)
+
+For K = 2 the model groups the center and left-most cluster together into one class, which may mean that the left class 
+is more similar to the center cluster than the right one.
+
 ### K = 4
 ```text
 ==============================
@@ -352,3 +359,8 @@ True Class
 2            0  20  0   0
 ```
 ![k4](IMAGES/kmeans_4.png)
+
+For K = 4, the model divides the right class intp two sub-clusters. 
+
+From these three K-Means fittings we can infer that the right class has the highest variance (probably because of the 
+outlier with PC2 close to -2.5)

@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.tree import (
     DecisionTreeClassifier,
-    plot_tree,
+    plot_tree, export_text,
 )
 from sklearn.metrics import (
     accuracy_score,
@@ -91,8 +91,8 @@ n_leaves = tree_clf.get_n_leaves()
 print("Number of terminal nodes:", n_leaves)
 
 # text summary
-#tree_text = export_text(tree_clf, feature_names=list(X.columns))
-#print(tree_text)
+tree_text = export_text(tree_clf, feature_names=list(X.columns))
+print(tree_text)
 
 # confusion matrix
 print("Confusion matrix:\n", confusion_matrix(y_test, pred))
