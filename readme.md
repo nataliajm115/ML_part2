@@ -259,3 +259,8 @@ dendogram would be:
 ## Dendogram after scaling to std of 1
 *Figure 3: dendogram with scaled variables*
 ![scaled](IMAGES/scaled.png)
+
+From Figure 3 we can observe that scaling variables changes the clustering structure because all variables now 
+contribute equally to the Euclidean distance. Now the merges happen at lower values (as it is now in standard deviations
+). Two large clusters form at height 6, then at 4.4 we have another merge from two subclusters in the left (orange and 
+green) and another merge from the two subclusters to the right (red and purple).
