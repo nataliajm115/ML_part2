@@ -3,6 +3,10 @@ import polars as pl
 from os import getenv
 from pathlib import Path
 from dotenv import load_dotenv
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score, confusion_matrix
+from sklearn.linear_model import LogisticRegression
 
 # === Helper to auto-save figures ===
 def save_fig(fig_name, folder="IMAGES", dpi=300):
@@ -38,3 +42,11 @@ default["student"] = (default["student"] == "Yes").astype(int)
 
 X = default[["balance", "income", "student"]].values
 y = default["default"].values
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=1
+)
+
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
