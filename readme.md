@@ -235,7 +235,20 @@ different states of the US.
 
 ## Libraries used:
 ```python
+import os
+import pandas as pd
+import polars as pl
+import numpy as np
+import matplotlib.pyplot as plt
 
+from os import getenv
+from pathlib import Path
+from dotenv import load_dotenv
+from sklearn.cluster import AgglomerativeClustering, KMeans
+from ISLP.cluster import compute_linkage
+from scipy.cluster.hierarchy import dendrogram, cut_tree, linkage
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
 ```
 ## EXERCISE 9
 
@@ -390,3 +403,10 @@ True Class
 ```
 
 ![scaled_k](IMAGES/kmeans_scaled.png)
+
+As previously seen with raw data, scaling the data to a standard deviation of 1 also does not change how well the model
+clusters each class.
+
+# Neural Networks
+
+## Libraries used:
