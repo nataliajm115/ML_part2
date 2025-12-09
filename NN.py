@@ -4,6 +4,22 @@ from os import getenv
 from pathlib import Path
 from dotenv import load_dotenv
 
+# === Helper to auto-save figures ===
+def save_fig(fig_name, folder="IMAGES", dpi=300):
+    """
+        Save the current matplotlib/seaborn figure into IMAGES/ folder.
+
+        Parameters:
+        - fig_name: str, filename like "plot1.png"
+        - folder: str, default "IMAGES"
+        - dpi: int, resolution (default 300)
+        """
+    os.makedirs(folder, exist_ok=True)  # ensure folder exists
+    path = os.path.join(folder, fig_name)
+    plt.savefig(path, dpi=dpi, bbox_inches="tight")
+    plt.close()
+    print(f"[INFO] Figure saved to {path}")
+
 
 load_dotenv(".envrc")
 
@@ -12,5 +28,13 @@ ISLP_DATADIR = Path(
 )
 
 Default = ISLP_DATADIR / "Default.csv"
-default_df = pl.read_csv(Default, infer_schema_length=1000)
+default = pl.read_csv(Default, infer_schema_length=1000)
 
+print(default.shape)
+print(default.schema)
+
+default["default"] = (default["default"] == "Yes").astype(int)
+default["student"] = (default["student"] == "Yes").astype(int)
+
+X = default[["balance", "income", "student"]].values
+y = default["default"].values
