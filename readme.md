@@ -565,3 +565,11 @@ From these epochs we can see that the model is achieving very low training and v
 Which may mean that it is overfitting to the training data, learning the specific patterns of the dataset rather than 
 generalizing, as the validation data may not really be unseen data. Although the model appears to be performing 
 perfectly, this could indicate that it is not really learning market behavior, which is unpredictable.
+
+## Model evaluation
+
+Training R²: 0.9309
+Validation R²: 0.9296
+
+*Figure 1: training and validation loss over epochs*
+![epoch_val](IMAGES/epocheval.png)

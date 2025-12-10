@@ -3,6 +3,8 @@ import torch.nn as nn
 import numpy as np
 import pandas as pd
 import random
+import matplotlib.pyplot as plt
+import os
 
 from ISLP import load_data
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
@@ -10,10 +12,28 @@ from sklearn.compose import ColumnTransformer
 from sklearn.metrics import r2_score
 from sklearn.model_selection import train_test_split
 
+# seeds for reproducibility
 random.seed(42)
 np.random.seed(42)
 torch.manual_seed(42)
 torch.cuda.manual_seed_all(42)
+
+# === Helper to auto-save figures ===
+def save_fig(fig_name, folder="IMAGES", dpi=300):
+    """
+        Save the current matplotlib/seaborn figure into IMAGES/ folder.
+
+        Parameters:
+        - fig_name: str, filename like "plot1.png"
+        - folder: str, default "IMAGES"
+        - dpi: int, resolution (default 300)
+        """
+    os.makedirs(folder, exist_ok=True)  # ensure folder exists
+    path = os.path.join(folder, fig_name)
+    plt.savefig(path, dpi=dpi, bbox_inches="tight")
+    plt.close()
+    print(f"[INFO] Figure saved to {path}")
+
 
 # EXERCISE 12
 df = load_data("NYSE")
@@ -65,6 +85,9 @@ criterion = nn.MSELoss()  # Mean Squared Error for regression
 optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
 
 # training
+train_losses = []
+val_losses = []
+
 num_epochs = 100
 for epoch in range(num_epochs):
     model.train()  # Set model to training mode
@@ -84,8 +107,40 @@ for epoch in range(num_epochs):
         y_pred_val = model(X_val)
         val_loss = criterion(y_pred_val, y_val)  # Calculate validation loss
 
+    train_losses.append(train_loss.item())
+    val_losses.append(val_loss.item())
+
     # Print the loss every 10 epochs
     if (epoch + 1) % 10 == 0:
         print(f'Epoch [{epoch + 1}/{num_epochs}], '
               f'Training Loss: {train_loss.item():.4f}, '
               f'Validation Loss: {val_loss.item():.4f}')
+
+# evaluation
+model.eval()  # Set the model to evaluation mode
+
+with torch.no_grad():
+    # Training R² score
+    y_pred_train = model(X_train)
+    y_pred_train_np = y_pred_train.numpy()
+    y_train_np = y_train.numpy()
+    train_r2 = r2_score(y_train_np, y_pred_train_np)
+
+    # Validation R² score
+    y_pred_val = model(X_val)
+    y_pred_val_np = y_pred_val.numpy()
+    y_val_np = y_val.numpy()
+    val_r2 = r2_score(y_val_np, y_pred_val_np)
+
+    print(f'Training R²: {train_r2:.4f}')
+    print(f'Validation R²: {val_r2:.4f}')
+
+# After training loop ends, plot the losses
+plt.figure(figsize=(10, 6))
+plt.plot(range(1, num_epochs + 1), train_losses, label='Training Loss', color='blue')
+plt.plot(range(1, num_epochs + 1), val_losses, label='Validation Loss', color='green')
+plt.xlabel('Epochs')
+plt.ylabel('Loss')
+plt.title('Training and Validation Loss over Epochs')
+plt.legend()
+save_fig("epocheval.png")
