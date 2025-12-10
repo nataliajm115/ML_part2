@@ -4,6 +4,8 @@ import matplotlib.pyplot as plt
 import torch
 import torch.nn as nn
 import torch.optim as optim
+import numpy as np
+import random
 
 from os import getenv
 from pathlib import Path
@@ -12,6 +14,12 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import accuracy_score, confusion_matrix
 from sklearn.linear_model import LogisticRegression
+
+# import seeds for reproducibility
+random.seed(42)
+np.random.seed(42)
+torch.manual_seed(42)
+torch.cuda.manual_seed_all(42)
 
 # === Helper to auto-save figures ===
 def save_fig(fig_name, folder="IMAGES", dpi=300):
@@ -85,3 +93,19 @@ class NeuralNetwork(nn.Module):
 model_nn = NeuralNetwork()
 loss_function = nn.BCELoss()
 optimizer = optim.Adam(model_nn.parameters(), lr=0.001) # optimizer for training
+
+# training
+num_epochs = 50
+for epoch in range(num_epochs):
+    model_nn.train()
+    optimizer.zero_grad()
+    y_pred = model_nn(X_train_tensor)
+    loss = loss_function(y_pred, y_train_tensor)
+    loss.backward()
+    optimizer.step()
+
+    if (epoch + 1) % 10 == 0:
+        print(f"Epoch [{epoch + 1}/{num_epochs}], Loss: {loss.item():.4f}")
+        y_pred_val = model_nn(X_test_tensor)
+        val_loss = loss_function(y_pred_val, y_test_tensor)
+        print(f"Validation Loss at Epoch [{epoch + 1}/{num_epochs}]: {val_loss.item():.4f}")

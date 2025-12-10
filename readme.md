@@ -437,3 +437,23 @@ class with one hidden layer, 10 units, and dropout regularization
 After, I initialized the model using a Binary Cross-Entropy loss function because it is similar to cross-entropy loss 
 but designed specifically for binary classification tasks (as this one). Then I decided to use the Adam optimizer due to 
 fast learning rates, better stability and requiring less hyperparameter tuning.
+
+## Training model
+Then I proceeded to train the model for 50 epochs with the following results:
+```text
+Epoch [10/50], Loss: 0.6393
+Validation Loss at Epoch [10/50]: 0.6356
+Epoch [20/50], Loss: 0.6133
+Validation Loss at Epoch [20/50]: 0.6102
+Epoch [30/50], Loss: 0.5887
+Validation Loss at Epoch [30/50]: 0.5857
+Epoch [40/50], Loss: 0.5655
+Validation Loss at Epoch [40/50]: 0.5644
+Epoch [50/50], Loss: 0.5453
+Validation Loss at Epoch [50/50]: 0.5428
+```
+
+From this we can see that the training and validation losses are decreasing, indicating some learning and improvement of 
+performance. However, it is doing so slowly not even improving by 10% in 50 epochs. There is a small difference between 
+training and validation loss which suggest that the model is not overfitting and generalizing well to unseen data.
+
