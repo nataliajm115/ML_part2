@@ -432,3 +432,8 @@ class with one hidden layer, 10 units, and dropout regularization
         self.output_layer = nn.Linear(10, 1)  # 10 hidden units to 1 output unit (binary classification)
         self.sigmoid = nn.Sigmoid()  # Sigmoid activation for binary classification
 ```
+
+## Model initialization
+After, I initialized the model using a Binary Cross-Entropy loss function because it is similar to cross-entropy loss 
+but designed specifically for binary classification tasks (as this one). Then I decided to use the Adam optimizer due to 
+fast learning rates, better stability and requiring less hyperparameter tuning.

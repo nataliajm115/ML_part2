@@ -80,3 +80,8 @@ class NeuralNetwork(nn.Module):
         x = self.dropout(x)  # Apply dropout
         x = self.sigmoid(self.output_layer(x))  # Apply sigmoid activation on output layer
         return x
+
+# initialization
+model_nn = NeuralNetwork()
+loss_function = nn.BCELoss()
+optimizer = optim.Adam(model_nn.parameters(), lr=0.001) # optimizer for training
