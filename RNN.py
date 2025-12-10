@@ -33,7 +33,6 @@ X_processed = np.hstack([X[numeric_features].values, day_of_week_encoded])
 X_tensor = torch.tensor(X_processed, dtype=torch.float32)
 y_tensor = torch.tensor(y.values, dtype=torch.float32).view(-1, 1)  # Make y 2D (for RNN)
 
-
 class RNNModel(nn.Module):
     def __init__(self, input_size, hidden_size, output_size):
         super(RNNModel, self).__init__()

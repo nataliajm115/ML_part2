@@ -521,3 +521,17 @@ For preprocessing, I *one_hot encoded* the categorical variable day_of_week and 
 together the preprocessed variables into one variable and converted it into PyTorch tensors in order to code the RNN.
 
 ## Initialization of RNN
+```python
+class RNNModel(nn.Module):
+    def __init__(self, input_size, hidden_size, output_size):
+        super(RNNModel, self).__init__()
+        self.rnn = nn.RNN(input_size=input_size, hidden_size=hidden_size, batch_first=True)
+        self.fc = nn.Linear(hidden_size, output_size)  # Output layer
+
+    def forward(self, x):
+        rnn_out, _ = self.rnn(x)  # Forward pass through the RNN layer
+        out = self.fc(rnn_out[:, -1, :])  # Take the last output (for time series)
+        return out
+```
+This is the class I created for the RNN I am going to use for this exercise. The model consists of two layers: one that 
+processes the sequential data and the other one that produces the final prediction. 
