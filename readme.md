@@ -543,8 +543,12 @@ model = RNNModel(input_size, hidden_size, output_size)
 criterion = nn.MSELoss()  # Mean Squared Error for regression
 optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
 ```
+To calculate the loss I used the MSE because we are dealing with a regression problem, where we are predicting a 
+continuous numerical variable. Then I used the Adam optimizer because of its stability and lesser requirements for 
+hyperparameter tuning. 
 
 ## Training
+Then I proceeded to train the model in 100 epochs with the following results:
 ```text
 Epoch [10/100], Training Loss: 0.0023, Validation Loss: 0.0019
 Epoch [20/100], Training Loss: 0.0003, Validation Loss: 0.0004
