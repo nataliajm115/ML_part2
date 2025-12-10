@@ -567,9 +567,16 @@ generalizing, as the validation data may not really be unseen data. Although the
 perfectly, this could indicate that it is not really learning market behavior, which is unpredictable.
 
 ## Model evaluation
+Calculating the R squared I got the following results:
 
 Training R²: 0.9309
+
 Validation R²: 0.9296
+
+This, in theory, means that the model explains 98.96% of the market's variation. However, this R² is not adjusted (as
+the model has quite a few variables) and it might be biased. 
 
 *Figure 1: training and validation loss over epochs*
 ![epoch_val](IMAGES/epocheval.png)
+
+From Figure 1 we can see that as epochs increase loss decreases, so the model learns pretty fast.
