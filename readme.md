@@ -609,7 +609,6 @@ a training function to specify hyperparameters whilst training as we were asked,
 each hidden layer and the dropout rate.
 
 ## Results
-
 ### 32 units, 0 dropout
 ```text
 ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
@@ -653,3 +652,9 @@ Test Accuracy = 0.8661
 └───────────────────────────┴───────────────────────────┘
 Test Accuracy = 0.8650
 ```
+
+The results are very similar as they vary between 85 and 86 % test accuracy which is a good indicator that we have a 
+good model. A dropout of 30% increases accuracy by 1% but having more units does not necessarily increase accuracy as
+either with dropout or without it, accuracy is not increased by adding double units, so we can refrain from doing it 
+for this model as it takes longer to train and test a model with 64 units and if it does not improve accuracy then it is
+not a good design choice to take. The best performing model is the 32 units with 30% dropout.

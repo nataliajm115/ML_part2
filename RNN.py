@@ -204,3 +204,16 @@ results["32 units + dropout"] = train_and_test(32, 0.3)
 results["64 units + dropout"] = train_and_test(64, 0.3)
 
 print(results)
+
+# Plot the results
+labels = list(results.keys())
+accuracies = list(results.values())
+
+plt.figure(figsize=(10, 6))
+plt.bar(labels, accuracies, color=['blue', 'green', 'red', 'purple'])
+
+# Adding labels and title
+plt.xlabel('Model Configuration')
+plt.ylabel('Test Accuracy')
+plt.title('Comparison of Test Accuracy for Different Model Configurations')
+save_fig("training_results.png")
