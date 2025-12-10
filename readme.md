@@ -517,3 +517,23 @@ Average which is a financial metric used to measure the performance of a stock m
 Neural Network in order to predict the percentage change in the value of the index over a period of time.
 
 ## Preprocessing
+For preprocessing, I *one_hot encoded* the categorical variable day_of_week and scaled all variables. Then I put 
+together the preprocessed variables into one variable and converted it into PyTorch tensors in order to code the RNN.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
