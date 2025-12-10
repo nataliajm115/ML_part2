@@ -520,20 +520,4 @@ Neural Network in order to predict the percentage change in the value of the ind
 For preprocessing, I *one_hot encoded* the categorical variable day_of_week and scaled all variables. Then I put 
 together the preprocessed variables into one variable and converted it into PyTorch tensors in order to code the RNN.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+## Initialization of RNN
