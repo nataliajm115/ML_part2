@@ -607,3 +607,49 @@ With this class we define a fully connected neural network for binary classifica
 model has a linear layer for the input and then two hidden layers, both with ReLu activation and Dropout. Then I created
 a training function to specify hyperparameters whilst training as we were asked, said hyperparameters are the units of 
 each hidden layer and the dropout rate.
+
+## Results
+
+### 32 units, 0 dropout
+```text
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃        Test metric        ┃       DataLoader 0        ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│       test_accuracy       │    0.8577200174331665     │
+│         test_loss         │     1.169896125793457     │
+└───────────────────────────┴───────────────────────────┘
+Test Accuracy = 0.8577
+```
+
+### 64 units, 0 dropout
+```text
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃        Test metric        ┃       DataLoader 0        ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│       test_accuracy       │    0.8577200174331665     │
+│         test_loss         │    1.5245200395584106     │
+└───────────────────────────┴───────────────────────────┘
+Test Accuracy = 0.8577
+```
+
+### 32 units, 30% dropout
+```text
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃        Test metric        ┃       DataLoader 0        ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│       test_accuracy       │    0.8661199808120728     │
+│         test_loss         │    1.0517739057540894     │
+└───────────────────────────┴───────────────────────────┘
+Test Accuracy = 0.8661
+```
+
+### 64 units, 30% dropout
+```text
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃        Test metric        ┃       DataLoader 0        ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│       test_accuracy       │    0.8650000095367432     │
+│         test_loss         │    1.0101348161697388     │
+└───────────────────────────┴───────────────────────────┘
+Test Accuracy = 0.8650
+```

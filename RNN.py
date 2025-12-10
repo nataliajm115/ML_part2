@@ -191,3 +191,16 @@ def train_and_test(hidden_units, dropout):
 
     print(f"Test Accuracy = {accuracy:.4f}")
     return accuracy
+
+# train model and evaluation
+results = {}
+
+# No dropout
+results["32 units"] = train_and_test(32, 0.0)
+results["64 units"] = train_and_test(64, 0.0)
+
+# With dropout
+results["32 units + dropout"] = train_and_test(32, 0.3)
+results["64 units + dropout"] = train_and_test(64, 0.3)
+
+print(results)
