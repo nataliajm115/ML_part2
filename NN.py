@@ -118,3 +118,20 @@ with torch.no_grad():
 
 accuracy_nn = accuracy_score(y_test_tensor.numpy(), y_pred_test.numpy())
 print(f"Neural Network Test Accuracy: {accuracy_nn:.4f}")
+
+# logistic regression
+model_lr = LogisticRegression(max_iter=1000)
+model_lr.fit(X_train, y_train)
+
+y_pred_lr = model_lr.predict(X_test)
+accuracy_lr = accuracy_score(y_test, y_pred_lr)
+print(f"Logistic Regression Test Accuracy: {accuracy_lr:.4f}")
+
+# Plot comparison
+models = ['Neural Network', 'Logistic Regression']
+accuracies = [accuracy_nn, accuracy_lr]
+
+plt.bar(models, accuracies, color=['blue', 'green'])
+plt.ylabel('Accuracy')
+plt.title('Comparison of Neural Network and Logistic Regression Performance')
+save_fig("log_vs_NN.png")

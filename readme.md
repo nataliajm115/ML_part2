@@ -468,4 +468,10 @@ losses stilla re very similar.
 ## Model evaluation
 I evaluated the accuracy of the model using the accuracy_score function in sklearn library that compares predictions 
 with true labels. I got that the model has obtained an accuracy of 96.97% which means this is an almost perfect model 
-for predicting default on creadit cards.
+for predicting default on credit cards.
+
+## Comparison to logistic model
+
+Logistic accuracy: 0.9757
+
+![logvsNN](IMAGES/log_vs_NN.png)
