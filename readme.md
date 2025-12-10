@@ -560,5 +560,8 @@ Epoch [70/100], Training Loss: 0.0000, Validation Loss: 0.0000
 Epoch [80/100], Training Loss: 0.0000, Validation Loss: 0.0000
 Epoch [90/100], Training Loss: 0.0000, Validation Loss: 0.0000
 Epoch [100/100], Training Loss: 0.0000, Validation Loss: 0.0000
-
 ```
+From these epochs we can see that the model is achieving very low training and validation losses from teh beginning. 
+Which may mean that it is overfitting to the training data, learning the specific patterns of the dataset rather than 
+generalizing, as the validation data may not really be unseen data. Although the model appears to be performing 
+perfectly, this could indicate that it is not really learning market behavior, which is unpredictable.
