@@ -415,4 +415,7 @@ For this exercise I am going to go through the default dataset which contains in
 (or not) on their credit card. I am going to make assumptions of the data by creating a neural network with a single 
 hidden layer of 10 units.
 
-## Prepare data
+## Prepare data:
+I separated the response from the explanatory variables, and then I performed a train/test split (30% test) to finally 
+scale all variables to have a mean of 0 and a standard deviation of 1 so they contribute equally and their variance does
+not drive the results.
