@@ -95,7 +95,7 @@ loss_function = nn.BCELoss()
 optimizer = optim.Adam(model_nn.parameters(), lr=0.001) # optimizer for training
 
 # training
-num_epochs = 50
+num_epochs = 150
 for epoch in range(num_epochs):
     model_nn.train()
     optimizer.zero_grad()

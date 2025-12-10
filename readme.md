@@ -457,3 +457,10 @@ From this we can see that the training and validation losses are decreasing, ind
 performance. However, it is doing so slowly not even improving by 10% in 50 epochs. There is a small difference between 
 training and validation loss which suggest that the model is not overfitting and generalizing well to unseen data.
 
+If I use 150 epochs to train it I get the following results at the last epoch: 
+```text
+Epoch [150/150], Loss: 0.3876
+Validation Loss at Epoch [150/150]: 0.3842
+```
+This shows that the model is learning the patterns really well and still not overfitting as the validation and training
+losses stilla re very similar.
