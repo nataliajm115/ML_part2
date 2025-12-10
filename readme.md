@@ -419,3 +419,16 @@ hidden layer of 10 units.
 I separated the response from the explanatory variables, and then I performed a train/test split (30% test) to finally 
 scale all variables to have a mean of 0 and a standard deviation of 1 so they contribute equally and their variance does
 not drive the results.
+
+Then, I transformed the data into torch tensors in order to work with PyTorch to create our NN. Then I created the NN 
+class with one hidden layer, 10 units, and dropout regularization
+
+```python
+    def __init__(self):
+        super(NeuralNetwork, self).__init__()
+        # Define a single hidden layer with 10 units
+        self.hidden_layer = nn.Linear(3, 10)  # 3 features to 10 hidden units
+        self.dropout = nn.Dropout(p=0.2)  # Dropout regularization
+        self.output_layer = nn.Linear(10, 1)  # 10 hidden units to 1 output unit (binary classification)
+        self.sigmoid = nn.Sigmoid()  # Sigmoid activation for binary classification
+```
