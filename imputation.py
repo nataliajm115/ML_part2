@@ -17,18 +17,19 @@ from sklearn.decomposition import PCA
 # === Helper to auto-save figures ===
 def save_fig(fig_name, folder="IMAGES", dpi=300):
     """
-        Save the current matplotlib/seaborn figure into IMAGES/ folder.
+    Save the current matplotlib/seaborn figure into IMAGES/ folder.
 
-        Parameters:
-        - fig_name: str, filename like "plot1.png"
-        - folder: str, default "IMAGES"
-        - dpi: int, resolution (default 300)
-        """
+    Parameters:
+    - fig_name: str, filename like "plot1.png"
+    - folder: str, default "IMAGES"
+    - dpi: int, resolution (default 300)
+    """
     os.makedirs(folder, exist_ok=True)  # ensure folder exists
     path = os.path.join(folder, fig_name)
     plt.savefig(path, dpi=dpi, bbox_inches="tight")
     plt.close()
     print(f"[INFO] Figure saved to {path}")
+
 
 load_dotenv(".envrc")
 
@@ -47,9 +48,7 @@ print(df_pl.null_count())
 df = df_pl.select(pl.exclude("rownames")).to_numpy()
 
 hc = AgglomerativeClustering(
-    n_clusters=None,
-    distance_threshold=0,
-    linkage="complete"
+    n_clusters=None, distance_threshold=0, linkage="complete"
 ).fit(df)
 
 # matrix
@@ -71,7 +70,7 @@ dendrogram(
 )
 
 # Plot the horizontal cut line
-plt.axhline(y=cut_height, color='red', linestyle='--')
+plt.axhline(y=cut_height, color="red", linestyle="--")
 plt.title(f"Dendrogram with cut at height = {cut_height:.2f}")
 save_fig("cut_dendogram.png")
 
@@ -89,27 +88,23 @@ dendrogram(linkage_matrix_scaled, labels=labels)
 plt.title("Dendrogram (Scaled Variables)")
 save_fig("scaled.png")
 
-#variance
+# variance
 # Compute variance for each numeric column
-vars_df = (
-    df_pl
-    .select(pl.exclude("rownames"))
-    .var()
-)
+vars_df = df_pl.select(pl.exclude("rownames")).var()
 
 print("📊 Variance of each variable:")
 print(vars_df)
 
 # EXERCISE 10
-np.random.seed(123)   # for reproducibility
+np.random.seed(123)  # for reproducibility
 
 n_per_class = 20
-p = 50   # number of variables
+p = 50  # number of variables
 
 # ---- Mean vectors for each class (50-dimensional shifts) ----
-mean_1 = np.zeros(p)                # class 1 centered at 0
-mean_2 = np.ones(p) * 3             # class 2 centered at +3
-mean_3 = np.ones(p) * -3            # class 3 centered at -3
+mean_1 = np.zeros(p)  # class 1 centered at 0
+mean_2 = np.ones(p) * 3  # class 2 centered at +3
+mean_3 = np.ones(p) * -3  # class 3 centered at -3
 
 # ---- Generate 20 observations for each class ----
 class1 = np.random.normal(loc=mean_1, scale=1, size=(n_per_class, p))
@@ -120,7 +115,7 @@ class3 = np.random.normal(loc=mean_3, scale=1, size=(n_per_class, p))
 X = np.vstack([class1, class2, class3])
 
 # ---- Create class labels ----
-y = np.array([0]*n_per_class + [1]*n_per_class + [2]*n_per_class)
+y = np.array([0] * n_per_class + [1] * n_per_class + [2] * n_per_class)
 
 print("Shape of X:", X.shape)  # should be (60, 50)
 print("Shape of y:", y.shape)  # should be (60,)
@@ -128,32 +123,37 @@ print("Shape of y:", y.shape)  # should be (60,)
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 
-pca = PCA()           # all components
+pca = PCA()  # all components
 pca.fit(X_scaled)
-scores = pca.transform(X_scaled)      # PCA scores
+scores = pca.transform(X_scaled)  # PCA scores
 loadings = pca.components_
 
 # explained variance
 explained_var = pd.DataFrame(
-    pca.explained_variance_,
-    columns=["Explained Variance (λ)"]
+    pca.explained_variance_, columns=["Explained Variance (λ)"]
 )
 print(explained_var.to_string())
 
 
-fig, ax = plt.subplots(1,2, figsize=(14,5))
+fig, ax = plt.subplots(1, 2, figsize=(14, 5))
 
 # Scree plot
-ax[0].plot(range(1, len(pca.explained_variance_ratio_)+1),
-           pca.explained_variance_ratio_, marker='o')
+ax[0].plot(
+    range(1, len(pca.explained_variance_ratio_) + 1),
+    pca.explained_variance_ratio_,
+    marker="o",
+)
 ax[0].set_title("Scree Plot")
 ax[0].set_xlabel("PC")
 ax[0].set_ylabel("Explained Variance Ratio")
 ax[0].grid(True)
 
 # Cumulative plot
-ax[1].plot(range(1, len(pca.explained_variance_ratio_)+1),
-           np.cumsum(pca.explained_variance_ratio_), marker='o')
+ax[1].plot(
+    range(1, len(pca.explained_variance_ratio_) + 1),
+    np.cumsum(pca.explained_variance_ratio_),
+    marker="o",
+)
 ax[1].set_title("Cumulative Explained Variance")
 ax[1].set_xlabel("PC")
 ax[1].set_ylabel("Cumulative Variance Ratio")
@@ -163,9 +163,9 @@ save_fig("scree_and_cummulative.png")
 
 # k-means
 for K in [2, 3, 4]:
-    print(f"\n==============================")
+    print("\n==============================")
     print(f"💠 K-Means with K = {K}")
-    print(f"==============================")
+    print("==============================")
 
     km = KMeans(n_clusters=K, n_init=20, random_state=123)
     clusters = km.fit_predict(X_scaled)
@@ -174,7 +174,7 @@ for K in [2, 3, 4]:
     table = pd.crosstab(y, clusters, rownames=["True Class"], colnames=["Cluster"])
     print(table)
 
-scores = pca.transform(X_scaled)   # PCA scores
+scores = pca.transform(X_scaled)  # PCA scores
 PC1 = scores[:, 0]
 PC2 = scores[:, 1]
 
@@ -197,14 +197,14 @@ for K in K_values:
 
 # k = 3 on raw data
 km_raw = KMeans(n_clusters=3, n_init=20, random_state=123)
-clusters_raw = km_raw.fit_predict(X)   # X is raw, unscaled
+clusters_raw = km_raw.fit_predict(X)  # X is raw, unscaled
 
 # Compare true labels vs cluster assignments
 table_raw = pd.crosstab(y, clusters_raw, rownames=["True Class"], colnames=["Cluster"])
 print("K = 3 on RAW data:")
 print(table_raw)
 
-plt.figure(figsize=(7,5))
+plt.figure(figsize=(7, 5))
 plt.scatter(PC1, PC2, c=clusters_raw, cmap="tab10", s=60)
 plt.title("K-means (K=3) on RAW Data")
 plt.xlabel("PC1")
@@ -220,9 +220,9 @@ km_scaled = KMeans(n_clusters=3, n_init=20, random_state=123)
 clusters_scaled = km_scaled.fit_predict(X_scaled)
 
 # Compare with true labels
-table_scaled = pd.crosstab(y, clusters_scaled,
-                           rownames=["True Class"],
-                           colnames=["Cluster"])
+table_scaled = pd.crosstab(
+    y, clusters_scaled, rownames=["True Class"], colnames=["Cluster"]
+)
 print("K = 3 on SCALED data:")
 print(table_scaled)
 

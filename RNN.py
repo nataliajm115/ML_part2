@@ -21,16 +21,17 @@ np.random.seed(42)
 torch.manual_seed(42)
 torch.cuda.manual_seed_all(42)
 
+
 # === Helper to auto-save figures ===
 def save_fig(fig_name, folder="IMAGES", dpi=300):
     """
-        Save the current matplotlib/seaborn figure into IMAGES/ folder.
+    Save the current matplotlib/seaborn figure into IMAGES/ folder.
 
-        Parameters:
-        - fig_name: str, filename like "plot1.png"
-        - folder: str, default "IMAGES"
-        - dpi: int, resolution (default 300)
-        """
+    Parameters:
+    - fig_name: str, filename like "plot1.png"
+    - folder: str, default "IMAGES"
+    - dpi: int, resolution (default 300)
+    """
     os.makedirs(folder, exist_ok=True)  # ensure folder exists
     path = os.path.join(folder, fig_name)
     plt.savefig(path, dpi=dpi, bbox_inches="tight")
@@ -61,12 +62,17 @@ X_processed = np.hstack([X[numeric_features].values, day_of_week_encoded])
 
 # Convert to PyTorch tensors
 X_tensor = torch.tensor(X_processed, dtype=torch.float32)
-y_tensor = torch.tensor(y.values, dtype=torch.float32).view(-1, 1)  # Make y 2D (for RNN)
+y_tensor = torch.tensor(y.values, dtype=torch.float32).view(
+    -1, 1
+)  # Make y 2D (for RNN)
+
 
 class RNNModel(nn.Module):
     def __init__(self, input_size, hidden_size, output_size):
         super(RNNModel, self).__init__()
-        self.rnn = nn.RNN(input_size=input_size, hidden_size=hidden_size, batch_first=True)
+        self.rnn = nn.RNN(
+            input_size=input_size, hidden_size=hidden_size, batch_first=True
+        )
         self.fc = nn.Linear(hidden_size, output_size)  # Output layer
 
     def forward(self, x):
@@ -74,10 +80,15 @@ class RNNModel(nn.Module):
         out = self.fc(rnn_out[:, -1, :])  # Take the last output (for time series)
         return out
 
-# Reshape data for RNN (add sequence dimension)
-X_tensor = X_tensor.unsqueeze(1)  # Add an extra dimension for time step (sequence length = 1)
 
-X_train, X_val, y_train, y_val = train_test_split(X_tensor, y_tensor, test_size=0.2, random_state=42)
+# Reshape data for RNN (add sequence dimension)
+X_tensor = X_tensor.unsqueeze(
+    1
+)  # Add an extra dimension for time step (sequence length = 1)
+
+X_train, X_val, y_train, y_val = train_test_split(
+    X_tensor, y_tensor, test_size=0.2, random_state=42
+)
 
 input_size = X_train.shape[2]  # Number of features (input size)
 hidden_size = 64  # Number of hidden units
@@ -115,9 +126,11 @@ for epoch in range(num_epochs):
 
     # Print the loss every 10 epochs
     if (epoch + 1) % 10 == 0:
-        print(f'Epoch [{epoch + 1}/{num_epochs}], '
-              f'Training Loss: {train_loss.item():.4f}, '
-              f'Validation Loss: {val_loss.item():.4f}')
+        print(
+            f"Epoch [{epoch + 1}/{num_epochs}], "
+            f"Training Loss: {train_loss.item():.4f}, "
+            f"Validation Loss: {val_loss.item():.4f}"
+        )
 
 # evaluation
 model.eval()  # Set the model to evaluation mode
@@ -135,16 +148,16 @@ with torch.no_grad():
     y_val_np = y_val.numpy()
     val_r2 = r2_score(y_val_np, y_pred_val_np)
 
-    print(f'Training R²: {train_r2:.4f}')
-    print(f'Validation R²: {val_r2:.4f}')
+    print(f"Training R²: {train_r2:.4f}")
+    print(f"Validation R²: {val_r2:.4f}")
 
 # After training loop ends, plot the losses
 plt.figure(figsize=(10, 6))
-plt.plot(range(1, num_epochs + 1), train_losses, label='Training Loss', color='blue')
-plt.plot(range(1, num_epochs + 1), val_losses, label='Validation Loss', color='green')
-plt.xlabel('Epochs')
-plt.ylabel('Loss')
-plt.title('Training and Validation Loss over Epochs')
+plt.plot(range(1, num_epochs + 1), train_losses, label="Training Loss", color="blue")
+plt.plot(range(1, num_epochs + 1), val_losses, label="Validation Loss", color="green")
+plt.xlabel("Epochs")
+plt.ylabel("Loss")
+plt.title("Training and Validation Loss over Epochs")
 plt.legend()
 save_fig("epocheval.png")
 
@@ -154,6 +167,7 @@ save_fig("epocheval.png")
 imdb_dm = SimpleDataModule(
     imdb_train, imdb_test, validation=2000, batch_size=512, num_workers=4
 )
+
 
 class IMDBModel(nn.Module):
     def __init__(self, input_size, hidden_units=16, dropout=0.0):
@@ -192,6 +206,7 @@ def train_and_test(hidden_units, dropout):
     print(f"Test Accuracy = {accuracy:.4f}")
     return accuracy
 
+
 # train model and evaluation
 results = {}
 
@@ -210,10 +225,10 @@ labels = list(results.keys())
 accuracies = list(results.values())
 
 plt.figure(figsize=(10, 6))
-plt.bar(labels, accuracies, color=['blue', 'green', 'red', 'purple'])
+plt.bar(labels, accuracies, color=["blue", "green", "red", "purple"])
 
 # Adding labels and title
-plt.xlabel('Model Configuration')
-plt.ylabel('Test Accuracy')
-plt.title('Comparison of Test Accuracy for Different Model Configurations')
+plt.xlabel("Model Configuration")
+plt.ylabel("Test Accuracy")
+plt.title("Comparison of Test Accuracy for Different Model Configurations")
 save_fig("training_results.png")
