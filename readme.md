@@ -464,3 +464,8 @@ Validation Loss at Epoch [150/150]: 0.3842
 ```
 This shows that the model is learning the patterns really well and still not overfitting as the validation and training
 losses stilla re very similar.
+
+## Model evaluation
+I evaluated the accuracy of the model using the accuracy_score function in sklearn library that compares predictions 
+with true labels. I got that the model has obtained an accuracy of 96.97% which means this is an almost perfect model 
+for predicting default on creadit cards.

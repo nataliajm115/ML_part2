@@ -95,7 +95,7 @@ loss_function = nn.BCELoss()
 optimizer = optim.Adam(model_nn.parameters(), lr=0.001) # optimizer for training
 
 # training
-num_epochs = 150
+num_epochs = 50
 for epoch in range(num_epochs):
     model_nn.train()
     optimizer.zero_grad()
@@ -109,3 +109,12 @@ for epoch in range(num_epochs):
         y_pred_val = model_nn(X_test_tensor)
         val_loss = loss_function(y_pred_val, y_test_tensor)
         print(f"Validation Loss at Epoch [{epoch + 1}/{num_epochs}]: {val_loss.item():.4f}")
+
+# Evaluation
+model_nn.eval()  # Set the model to evaluation mode
+with torch.no_grad():
+    y_pred_test = model_nn(X_test_tensor)
+    y_pred_test = y_pred_test.round()  # Round to get binary predictions (0 or 1)
+
+accuracy_nn = accuracy_score(y_test_tensor.numpy(), y_pred_test.numpy())
+print(f"Neural Network Test Accuracy: {accuracy_nn:.4f}")
