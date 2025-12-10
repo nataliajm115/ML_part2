@@ -495,3 +495,18 @@ and if it gives slightly better performance it might be a better choice of model
 
 *Figure 1: Logistic Regression vs NN*
 ![logvsNN](IMAGES/log_vs_NN.png)
+
+# Recurrent Neural Networks (RNN)
+
+## Libraries used:
+```python
+import torch
+import torch.nn as nn
+import numpy as np
+import pandas as pd
+
+from ISLP import load_data
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.compose import ColumnTransformer
+from sklearn.metrics import r2_score
+```
