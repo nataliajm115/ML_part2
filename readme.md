@@ -604,4 +604,6 @@ I firstly loaded the IMDb dataset and created a simple data module to simplify t
         )
 ```
 With this class we define a fully connected neural network for binary classification (positive/negative review). This 
-model has a linear layer for the input and then two hidden layers, both with ReLu activation and Dropout.
+model has a linear layer for the input and then two hidden layers, both with ReLu activation and Dropout. Then I created
+a training function to specify hyperparameters whilst training as we were asked, said hyperparameters are the units of 
+each hidden layer and the dropout rate.
