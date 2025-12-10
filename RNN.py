@@ -1,16 +1,19 @@
 import torch
 import torch.nn as nn
 import numpy as np
-import pandas as pd
 import random
 import matplotlib.pyplot as plt
 import os
 
 from ISLP import load_data
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
-from sklearn.compose import ColumnTransformer
 from sklearn.metrics import r2_score
 from sklearn.model_selection import train_test_split
+from torch.optim import RMSprop
+from pytorch_lightning import Trainer
+from ISLP.torch.imdb import load_tensor
+from ISLP.torch import SimpleDataModule, SimpleModule, ErrorTracker
+
 
 # seeds for reproducibility
 random.seed(42)
@@ -144,3 +147,10 @@ plt.ylabel('Loss')
 plt.title('Training and Validation Loss over Epochs')
 plt.legend()
 save_fig("epocheval.png")
+
+# EXERCISE 13
+(imdb_train, imdb_test) = load_tensor(root="data/IMDB")
+
+imdb_dm = SimpleDataModule(
+    imdb_train, imdb_test, validation=2000, batch_size=512, num_workers=4
+)

@@ -580,3 +580,12 @@ the model has quite a few variables) and it might be biased.
 ![epoch_val](IMAGES/epocheval.png)
 
 From Figure 1 we can see that as epochs increase loss decreases, so the model learns pretty fast.
+
+## EXERCISE 13
+In this exercise I am going to use the IMDb data on sentiment analysis for movie reviews to create a RNN with 32 and 64 
+units in each of the two hidden layers with and without 30% dropout regularization.
+
+## Loading and preprocessing
+I firstly loaded the IMDb dataset and created a simple data module to simplify the data loading process by encapsulation
+.
+
