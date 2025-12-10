@@ -589,3 +589,19 @@ units in each of the two hidden layers with and without 30% dropout regularizati
 I firstly loaded the IMDb dataset and created a simple data module to simplify the data loading process by encapsulation
 .
 
+## Model class
+```python
+    def __init__(self, input_size, hidden_units=16, dropout=0.0):
+        super().__init__()
+        self.model = nn.Sequential(
+            nn.Linear(input_size, hidden_units),
+            nn.ReLU(),
+            nn.Dropout(dropout),
+            nn.Linear(hidden_units, hidden_units),
+            nn.ReLU(),
+            nn.Dropout(dropout),
+            nn.Linear(hidden_units, 1),
+        )
+```
+With this class we define a fully connected neural network for binary classification (positive/negative review). This 
+model has a linear layer for the input and then two hidden layers, both with ReLu activation and Dropout.

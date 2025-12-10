@@ -154,3 +154,40 @@ save_fig("epocheval.png")
 imdb_dm = SimpleDataModule(
     imdb_train, imdb_test, validation=2000, batch_size=512, num_workers=4
 )
+
+class IMDBModel(nn.Module):
+    def __init__(self, input_size, hidden_units=16, dropout=0.0):
+        super().__init__()
+        self.model = nn.Sequential(
+            nn.Linear(input_size, hidden_units),
+            nn.ReLU(),
+            nn.Dropout(dropout),
+            nn.Linear(hidden_units, hidden_units),
+            nn.ReLU(),
+            nn.Dropout(dropout),
+            nn.Linear(hidden_units, 1),
+        )
+
+    def forward(self, x):
+        return torch.flatten(self.model(x))
+
+
+def train_and_test(hidden_units, dropout):
+    print(f"\nTraining model: {hidden_units} units, dropout={dropout}")
+
+    input_size = imdb_train.tensors[0].size()[1]
+    model = IMDBModel(input_size, hidden_units, dropout)
+
+    optimizer = RMSprop(model.parameters(), lr=0.001)
+    module = SimpleModule.binary_classification(model, optimizer=optimizer)
+
+    trainer = Trainer(
+        deterministic=True, max_epochs=30, callbacks=[ErrorTracker()], logger=False
+    )
+
+    trainer.fit(module, datamodule=imdb_dm)
+    test_results = trainer.test(module, datamodule=imdb_dm)[0]
+    accuracy = test_results["test_accuracy"]
+
+    print(f"Test Accuracy = {accuracy:.4f}")
+    return accuracy
