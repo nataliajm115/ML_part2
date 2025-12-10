@@ -1,4 +1,6 @@
+import os
 import polars as pl
+import matplotlib.pyplot as plt
 
 from os import getenv
 from pathlib import Path
@@ -38,11 +40,14 @@ default = pl.read_csv(Default, infer_schema_length=1000)
 print(default.shape)
 print(default.schema)
 
-default["default"] = (default["default"] == "Yes").astype(int)
-default["student"] = (default["student"] == "Yes").astype(int)
+default = default.with_columns([
+    (pl.col("default") == "Yes").cast(pl.Int8).alias("default"),
+    (pl.col("student") == "Yes").cast(pl.Int8).alias("student"),
+])
+print (default.dtypes)
 
-X = default[["balance", "income", "student"]].values
-y = default["default"].values
+X = default[["balance", "income", "student"]].to_numpy()
+y = default["default"].to_numpy()
 
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.3, random_state=1
