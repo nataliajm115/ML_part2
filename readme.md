@@ -534,4 +534,27 @@ class RNNModel(nn.Module):
         return out
 ```
 This is the class I created for the RNN I am going to use for this exercise. The model consists of two layers: one that 
-processes the sequential data and the other one that produces the final prediction. 
+processes the sequential data and the other one that produces the final prediction. Then I split into train and test set 
+to check validation vs training loss. Finally, I proceeded to define the actual model with the loss and optimization 
+functions:
+
+```python
+model = RNNModel(input_size, hidden_size, output_size)
+criterion = nn.MSELoss()  # Mean Squared Error for regression
+optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
+```
+
+## Training
+```text
+Epoch [10/100], Training Loss: 0.0023, Validation Loss: 0.0019
+Epoch [20/100], Training Loss: 0.0003, Validation Loss: 0.0004
+Epoch [30/100], Training Loss: 0.0004, Validation Loss: 0.0004
+Epoch [40/100], Training Loss: 0.0000, Validation Loss: 0.0000
+Epoch [50/100], Training Loss: 0.0000, Validation Loss: 0.0001
+Epoch [60/100], Training Loss: 0.0000, Validation Loss: 0.0000
+Epoch [70/100], Training Loss: 0.0000, Validation Loss: 0.0000
+Epoch [80/100], Training Loss: 0.0000, Validation Loss: 0.0000
+Epoch [90/100], Training Loss: 0.0000, Validation Loss: 0.0000
+Epoch [100/100], Training Loss: 0.0000, Validation Loss: 0.0000
+
+```
