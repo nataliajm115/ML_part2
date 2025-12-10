@@ -658,3 +658,8 @@ good model. A dropout of 30% increases accuracy by 1% but having more units does
 either with dropout or without it, accuracy is not increased by adding double units, so we can refrain from doing it 
 for this model as it takes longer to train and test a model with 64 units and if it does not improve accuracy then it is
 not a good design choice to take. The best performing model is the 32 units with 30% dropout.
+
+*Figure 1: training results*
+![RNN](IMAGES/training_results.png)
+
+Graphically we can also see that the test accuracy for all models is pretty much similar.
