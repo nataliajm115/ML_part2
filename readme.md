@@ -510,3 +510,10 @@ from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.compose import ColumnTransformer
 from sklearn.metrics import r2_score
 ```
+
+## EXERCISE 12
+In this exercise I will go through the NYE dataset which contains sequential information about the Dow Jones Industrial
+Average which is a financial metric used to measure the performance of a stock market in the U.S. I will use a Recursive
+Neural Network in order to predict the percentage change in the value of the index over a period of time.
+
+## Preprocessing
