@@ -30,6 +30,7 @@ load_dotenv(".envrc")
 ISLP_DATADIR = Path(
     getenv("ISLP_DATADIR") or ("/home/natal/ML/ALL CSV FILES - 2nd Edition")
 )
+# EXERCISE 7
 
 Default = ISLP_DATADIR / "Default.csv"
 default = pl.read_csv(Default, infer_schema_length=1000)

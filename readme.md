@@ -408,5 +408,11 @@ As previously seen with raw data, scaling the data to a standard deviation of 1 
 clusters each class.
 
 # Neural Networks
-
 ## Libraries used:
+
+## EXERCISE 7
+For this exercise I am going to go through the default dataset which contains information about people who have defaulted
+(or not) on their credit card. I am going to make assumptions of the data by creating a neural network with a single 
+hidden layer of 10 units.
+
+## Prepare data
