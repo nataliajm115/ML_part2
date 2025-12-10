@@ -409,6 +409,24 @@ clusters each class.
 
 # Neural Networks
 ## Libraries used:
+```python
+import os
+import polars as pl
+import matplotlib.pyplot as plt
+import torch
+import torch.nn as nn
+import torch.optim as optim
+import numpy as np
+import random
+
+from os import getenv
+from pathlib import Path
+from dotenv import load_dotenv
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score
+from sklearn.linear_model import LogisticRegression
+```
 
 ## EXERCISE 7
 For this exercise I am going to go through the default dataset which contains information about people who have defaulted
@@ -471,7 +489,9 @@ with true labels. I got that the model has obtained an accuracy of 96.97% which 
 for predicting default on credit cards.
 
 ## Comparison to logistic model
+Then I coded a logistic regression to compare our new deep learning model with it. The result for this model was an 
+accuracy of 97.5%, which is slightly higher than the NN. This model is more simple, less opaque and needs less training
+and if it gives slightly better performance it might be a better choice of model for this dataset.
 
-Logistic accuracy: 0.9757
-
+*Figure 1: Logistic Regression vs NN*
 ![logvsNN](IMAGES/log_vs_NN.png)
