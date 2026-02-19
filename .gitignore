@@ -1,2 +1,4 @@
 .envrc
 .idea/
+# Large datasets / tensors
+data/IMDB/*.tensor
